@@ -2,7 +2,54 @@ from maze import Maze
 from matrix import Matrix
 from configParse import ConfigParse
 from ErrorHandler import ParseError
+from enums import Wall
+import curses
 import sys
+
+
+#still working on it 
+
+
+def run_curses(grid):
+    def main(stdscr):
+        stdscr.clear()
+        # curses.start_color()
+        # curses.init_pair(1, curses.COLOR_RED, curses.COLOR_BLACK)
+
+        i = 0
+        for row in grid:
+            j = 0
+            for cell in row:
+                if cell.has_wall(Wall.TOP):
+                    stdscr.addstr(i, j, "█████")    
+                else:
+                    stdscr.addstr(i, j, "█   █")
+
+                if cell.has_wall(Wall.LEFT):
+                    stdscr.addstr(i + 1, j, "█")         
+                else:
+                    stdscr.addstr(i + 1, j, " ")
+                
+                if cell.color():
+                    stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1))
+
+                if cell.has_wall(Wall.RIGHT):
+                    stdscr.addstr(i + 1, j + 4, "█")
+                else:
+                    stdscr.addstr(i + 1, j + 4, " ")
+
+                if cell.has_wall(Wall.BOTTOM):
+                    stdscr.addstr(i + 2, j, "█████")
+                else:
+                    stdscr.addstr(i + 2, j, "█   █")                  
+
+                j += 4                    
+            i += 2
+
+        stdscr.refresh()
+        stdscr.getch()
+    curses.wrapper(main)
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -17,4 +64,11 @@ if __name__ == "__main__":
     matrix.generate_grid()
     grid = matrix.get_matrix()
     maze = Maze(grid, data)
+    maze.create_maze("DFS")
+    run_curses(grid)
+
+
+
+
+
 

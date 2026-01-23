@@ -15,4 +15,4 @@ class Maze:
     def create_maze(self, algo):
         if algo == "DFS":
             maze = Dfs(self)
-            maze.generate()
+            maze.generate_dfs()
