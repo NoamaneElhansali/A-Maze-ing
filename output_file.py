@@ -1,0 +1,45 @@
+import os
+
+class maze_info:
+    def __init__(self, grid):
+        self.grid = grid
+
+    def convert(self, num):
+        hex = ""
+        if num == 0:
+            hex += "0"
+            return hex
+        base = "0123456789ABCDEF"
+        while num > 15:
+            hex += base[num % 16]
+            num /= 16
+        hex += base[num % 16]
+        hex = hex[::-1]
+        return hex
+
+    def print_to_file(self, hex, entry, exit, path):
+        if os.path.exists("output_maze.txt"):
+            with open("output_maze.txt", "w") as f:
+                pass
+
+        x, y = entry
+        i, j = exit
+
+        with open("output_maze.txt", "a") as file:
+            file.write(hex)
+            file.write("\n")
+            file.write(str(x) +","+ str(y))
+            file.write("\n")
+            file.write(str(i) +","+ str(j))
+            file.write("\n")
+            file.write(path)
+
+    def to_hex(self):
+        hex = ""
+        for row in self.grid:
+            line = ""
+            for col in row:
+                line += self.convert(col.get_walls())
+            line += "\n"
+            hex += line
+        return hex        

@@ -2,28 +2,31 @@ from enums import Wall
 
 
 class Cell:
-    def __init__(self, x: int, y: int) -> None:
+    def __init__(self,x : int , y : int) -> None:
         self.location = (x, y)
         self.visited = False
-        self._walls = 15
+        self._walls = 15   
         self.paint = False
 
-    def remove_wall(self, wall: Wall) -> None:
+    def remove_wall(self, wall : Wall) -> None:
         if wall in Wall:
             self._walls &= ~wall
 
-    def add_wall(self, wall: Wall) -> None:
+    def add_wall(self, wall : Wall) -> None:
         if wall in Wall:
             self._walls |= wall
 
-    def has_wall(self, wall: Wall) -> bool:
+    def has_wall(self , wall : Wall) -> bool:
         return (self._walls & wall) != 0
 
     def get_walls(self):
+        """Return the wall bitmask (0-15)."""
         return self._walls
 
     def seen(self, v):
+        """Mark cell as visited/unvisited."""
         self.visited = v
 
     def color(self) -> bool:
+        """Return paint status for rendering."""
         return self.paint
