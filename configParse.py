@@ -1,5 +1,6 @@
 from ErrorHandler import ParseError
 
+
 class ConfigParse():
     KEYS = [
         "WIDTH",
