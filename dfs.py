@@ -23,6 +23,7 @@ class Dfs:
     
     def update_walls(self, diranction, x, y):
         """Remove walls between current cell and neighbor, then recurse."""
+
         if diranction == "right" and not self.cell[x][y + 1].visited:
             self.cell[x][y].remove_wall(Wall.RIGHT)
             self.cell[x][y + 1].remove_wall(Wall.LEFT)
@@ -102,7 +103,7 @@ class Dfs:
             self.choose_dir(neighbors, x, y)
         else:
             # Imperfect maze: 20% chance to allow any valid direction
-            if self.maze.seed.random() < 0.2:
+            if self.maze.seed.random() < 0.1:
                 if x - 1 >= 0:
                     neighbors["top"] = 1
                 if y + 1 < self.maze.cols:
@@ -120,7 +121,30 @@ class Dfs:
 
         # Explore each direction
         for diranction in diractions:
-            self.update_walls(diranction, x, y)
+            if self.maze.perfect:
+                self.update_walls(diranction, x, y)
+            else:
+                if self.maze.seed.random() < 0.05:
+                    if diranction == "right":
+                        self.cell[x][y].remove_wall(Wall.RIGHT)
+                        self.cell[x][y + 1].remove_wall(Wall.LEFT)
+                        self.generate(x, y + 1)
+                    elif diranction == "top":
+                        self.cell[x][y].remove_wall(Wall.TOP)
+                        self.cell[x - 1][y].remove_wall(Wall.BOTTOM)
+                        self.generate(x -1, y)
+                    elif diranction == "bottom":
+                        self.cell[x][y].remove_wall(Wall.BOTTOM)
+                        self.cell[x + 1][y].remove_wall(Wall.TOP)
+                        self.generate(x + 1, y)
+                    elif diranction == "left":
+                        self.cell[x][y].remove_wall(Wall.LEFT)
+                        self.cell[x][y - 1].remove_wall(Wall.RIGHT)
+                        self.generate(x, y - 1)
+                else:
+                    self.update_walls(diranction, x, y)
+
+
     
     def generate_dfs(self):
         """Main entry point: generate the maze with DFS algorithm."""
@@ -152,25 +176,25 @@ class Dfs:
         diractions = []
         x, y = cur
         if x - 1 >= 0:
-            if self.cell[x - 1][y].has_wall(Wall.TOP) and not self.cell[x - 1][y].location not in visited:
+            if self.cell[x - 1][y].has_wall(Wall.TOP) and self.cell[x - 1][y].location not in visited:
                 visited.add(self.cell[x - 1][y].location)
                 diractions.append(self.cell[x - 1][y].location)
                 parent[self.cell[x - 1][y].location] = cur
 
         if x + 1 < self.maze.rows:
-            if self.cell[x + 1][y].has_wall(Wall.BOTTOM) and not self.cell[x + 1][y].location not in visited:
+            if self.cell[x + 1][y].has_wall(Wall.BOTTOM) and self.cell[x + 1][y].location not in visited:
                 visited.add(self.cell[x + 1][y].location)
                 diractions.append(self.cell[x + 1][y].location)
                 parent[self.cell[x + 1][y].location] = cur
 
         if y - 1 >= 0:
-            if self.cell[x][y - 1].has_wall(Wall.TOP) and not self.cell[x][y - 1].location not in visited:
+            if self.cell[x][y - 1].has_wall(Wall.TOP) and self.cell[x][y - 1].location not in visited:
                 visited.add(self.cell[x][y - 1].location)
                 diractions.append(self.cell[x][y - 1].location)
                 parent[self.cell[x][y - 1].location] = cur
 
         if y + 1 < self.maze.cols:
-            if self.cell[x][y + 1].has_wall(Wall.TOP) and not self.cell[x][y + 1].location not in visited:
+            if self.cell[x][y + 1].has_wall(Wall.TOP) and self.cell[x][y + 1].location not in visited:
                 visited.add(self.cell[x][y + 1].location)
                 diractions.append(self.cell[x][y + 1].location)
                 parent[self.cell[x][y + 1].location] = cur
