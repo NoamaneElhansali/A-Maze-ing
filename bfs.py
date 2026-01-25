@@ -50,11 +50,14 @@ class Bfs:
 
         path = []
         path.append(cur)
-        while True:
-            path.insert(0, parent[cur])
-            cur = parent[cur]
-            if cur == self.maze.entry:
-                break
+        try:
+            while True:
+                path.insert(0, parent[cur])
+                cur = parent[cur]
+                if cur == self.maze.entry:
+                    break
+        except Exception as e:
+            print(f"{e}= {parent}")
         
         path = self.make_path(path)
         return path

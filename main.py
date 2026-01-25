@@ -62,7 +62,6 @@ if __name__ == "__main__":
         data = config.get_config()
     except ParseError as e:
         sys.exit(f"Failed to read maze config: {e}")
-
     matrix = Matrix(data["WIDTH"], data["HEIGHT"])
     matrix.generate_grid()
     grid = matrix.get_matrix()

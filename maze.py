@@ -3,6 +3,7 @@ from bfs import Bfs
 import random
 import configParse as ConfigParse
 from  ErrorHandler import ParseError
+from PrimAlgo import PrimAlgo
 
 
 class Maze:
@@ -19,7 +20,10 @@ class Maze:
         if algo == "DFS":
             maze = Dfs(self)
             maze.generate_dfs()
-    
+        elif algo == "PRIM":
+            maze = PrimAlgo(self)
+            maze.generate_maze()
+
     def solve_maze(self):
         path = Bfs(self)
-        return path.solve() 
+        return path.solve()

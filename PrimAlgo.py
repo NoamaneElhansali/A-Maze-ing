@@ -1,14 +1,13 @@
-from matrix import Matrix
 import random
 from enums import Wall
 
 
 class PrimAlgo:
-    def __init__(self, width: int = 4, height: int = 4):
-        self.width = width
-        self.height = height
+    def __init__(self, maze):
+        self.width = maze.rows
+        self.height = maze.cols
         self.frontier = []
-        self.grid = self.get_grid()
+        self.grid = maze.matrix
         self.start = self.get_start()
 
     def neighbors(self, x: int, y: int) -> list:
@@ -28,11 +27,6 @@ class PrimAlgo:
         start_y = random.randint(0, self.height - 1)
         return (start_x, start_y)
 
-    def get_grid(self):
-        matrix = Matrix(self.width, self.height)
-        matrix.generate_grid()
-        return matrix.get_matrix()
-
     def visite(self, potion):
         i, j = potion
         self.grid[i][j].seen(True)
@@ -47,7 +41,7 @@ class PrimAlgo:
     def is_visited(self, x, y):
         return self.grid[x][y].visited
 
-    def generate_maze(self):
+    def prim_algo(self):
         self.gen_frontier()
         while self.frontier:
             f_idx = random.randint(0, len(self.frontier) - 1)
@@ -67,9 +61,13 @@ class PrimAlgo:
                 if not self.is_visited(nx, ny):
                     self.frontier.append((nx, ny, x, y))
 
+    def generate_maze(self):
+        self.prim_algo()
+        self.add_pattern()
+
     def add_pattern(self):
-        top_y = (prim.height - 5) // 2
-        top_x = (prim.width - 7) // 2
+        top_y = (self.height - 5) // 2
+        top_x = (self.width - 7) // 2
         pattern_42 = [
             [1, 0, 1, 0, 1, 1, 1],
             [1, 0, 1, 0, 0, 0, 1],
@@ -84,34 +82,34 @@ class PrimAlgo:
                     self.grid[top_x + x][top_y + y].paint = True
 
 
-def print_maze(grid, width, height):
-    RED = "\033[31m"
-    RESET = "\033[0m"
+# def print_maze(grid, width, height):
+#     RED = "\033[31m"
+#     RESET = "\033[0m"
 
-    print("█" * (width * 2 + 1))
+#     print("█" * (width * 2 + 1))
 
-    for y in range(height):
-        line = "█"
-        for x in range(width):
-            if grid[x][y].paint:
-                line += f"{RED}█{RESET}"
-            else:
-                line += " "
+#     for y in range(height):
+#         line = "█"
+#         for x in range(width):
+#             if grid[x][y].paint:
+#                 line += f"{RED}█{RESET}"
+#             else:
+#                 line += " "
 
-            line += "█" if grid[x][y].has_wall(Wall.RIGHT) else " "
-        print(line)
+#             line += "█" if grid[x][y].has_wall(Wall.RIGHT) else " "
+#         print(line)
 
-        line = "█"
-        for x in range(width):
-            if grid[x][y].paint:
-                line += f"{RED}█{RESET}"
-            else:
-                line += "█" if grid[x][y].has_wall(Wall.BOTTOM) else " "
-            line += "█"
-        print(line)
+#         line = "█"
+#         for x in range(width):
+#             if grid[x][y].paint:
+#                 line += f"{RED}█{RESET}"
+#             else:
+#                 line += "█" if grid[x][y].has_wall(Wall.BOTTOM) else " "
+#             line += "█"
+#         print(line)
 
 
-prim = PrimAlgo(20, 20)
-prim.generate_maze()
-prim.add_pattern()
-print_maze(prim.grid, 20, 20)
+# prim = PrimAlgo(20, 20)
+# prim.generate_maze()
+# prim.add_pattern()
+# print_maze(prim.grid, 20, 20)
