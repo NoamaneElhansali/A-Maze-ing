@@ -9,6 +9,42 @@ import sys
 
 
 #still working on it 
+def print_maze(grid, width, height):
+    # Characters l-rasm
+    WALL = "█"
+    PATH = "  "
+    RED_DOT = "\033[31m█\033[0m " # L-pattern 42 ghadi iban b l-hmer
+    
+    # 1. Affichi l-sif (roof) dial l-maze kamel
+    print(WALL * (width * 2 + 1))
+
+    for y in range(height):
+        # 2. Line dial l-khwaya (Paths + Vertical Walls)
+        row_str = WALL
+        for x in range(width):
+            cell = grid[x][y]
+            # Ila kant paint=True (dial pattern 42), dirha b l-hmer
+            content = RED_DOT if getattr(cell, 'paint', False) else PATH
+            row_str += content
+            
+            # Wall li 3la l-imn (Right)
+            if cell.has_wall(Wall.RIGHT):
+                row_str += WALL
+            else:
+                row_str += " "
+        print(row_str)
+
+        # 3. Line dial l-hitane l-tehtaniyin (Bottom Walls)
+        bottom_str = WALL
+        for x in range(width):
+            cell = grid[x][y]
+            # Wall li l-teht (Bottom)
+            if cell.has_wall(Wall.BOTTOM):
+                bottom_str += WALL * 2
+            else:
+                bottom_str += PATH
+            bottom_str += WALL
+        print(bottom_str)
 
 
 def run_curses(grid, path):
@@ -32,8 +68,8 @@ def run_curses(grid, path):
                 else:
                     stdscr.addstr(i + 1, j, " ")
                 
-                if cell.location in path:
-                    stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1))
+                # if cell.location in path:
+                #     stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1))
 
                 if cell.has_wall(Wall.RIGHT):
                     stdscr.addstr(i + 1, j + 4, "█")
@@ -66,10 +102,9 @@ if __name__ == "__main__":
     matrix.generate_grid()
     grid = matrix.get_matrix()
     maze = Maze(grid, data)
-    maze.create_maze("DFS")
+    maze.create_maze("PRIM")
     path = maze.solve_maze()
     hex = maze_info(grid)
     h = hex.to_hex()
     hex.print_to_file(h, data["ENTRY"], data["EXIT"], path)
     run_curses(grid, path)
-
