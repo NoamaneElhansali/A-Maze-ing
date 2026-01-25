@@ -145,59 +145,8 @@ class Dfs:
                     self.update_walls(diranction, x, y)
 
 
-    
     def generate_dfs(self):
         """Main entry point: generate the maze with DFS algorithm."""
         self.write_number()
         self.generate()
         self.write_number()
-
-
-    # TODO: still working on it 
-    def solve(self):
-        """BFS-based maze solver (work in progress)."""
-        start = (0, 0)
-        end = (10, 10)
-        queue = []
-        queue.append(start)
-        visited = set()
-        visited.add(end)
-        parent = {}  # Track path for reconstruction
-        
-        while queue:
-            cur = queue.pop(0)
-            if cur == end:
-                break
-            for wall in self.next_dirctions(cur, parent, visited):
-                queue.append(wall)
-
-    def next_dirctions(self, cur, parent, visited):
-        """Get valid adjacent cells for pathfinding."""
-        diractions = []
-        x, y = cur
-        if x - 1 >= 0:
-            if self.cell[x - 1][y].has_wall(Wall.TOP) and self.cell[x - 1][y].location not in visited:
-                visited.add(self.cell[x - 1][y].location)
-                diractions.append(self.cell[x - 1][y].location)
-                parent[self.cell[x - 1][y].location] = cur
-
-        if x + 1 < self.maze.rows:
-            if self.cell[x + 1][y].has_wall(Wall.BOTTOM) and self.cell[x + 1][y].location not in visited:
-                visited.add(self.cell[x + 1][y].location)
-                diractions.append(self.cell[x + 1][y].location)
-                parent[self.cell[x + 1][y].location] = cur
-
-        if y - 1 >= 0:
-            if self.cell[x][y - 1].has_wall(Wall.TOP) and self.cell[x][y - 1].location not in visited:
-                visited.add(self.cell[x][y - 1].location)
-                diractions.append(self.cell[x][y - 1].location)
-                parent[self.cell[x][y - 1].location] = cur
-
-        if y + 1 < self.maze.cols:
-            if self.cell[x][y + 1].has_wall(Wall.TOP) and self.cell[x][y + 1].location not in visited:
-                visited.add(self.cell[x][y + 1].location)
-                diractions.append(self.cell[x][y + 1].location)
-                parent[self.cell[x][y + 1].location] = cur
-        
-        return diractions
-
