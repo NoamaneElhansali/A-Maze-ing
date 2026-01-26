@@ -23,7 +23,6 @@ class Dfs:
     
     def update_walls(self, diranction, x, y):
         """Remove walls between current cell and neighbor, then recurse."""
-
         if diranction == "right" and not self.cell[x][y + 1].visited:
             self.cell[x][y].remove_wall(Wall.RIGHT)
             self.cell[x][y + 1].remove_wall(Wall.LEFT)
@@ -40,43 +39,6 @@ class Dfs:
             self.cell[x][y].remove_wall(Wall.LEFT)
             self.cell[x][y - 1].remove_wall(Wall.RIGHT)
             self.generate(x, y - 1)
-
-    def fix_walls(self, x, y):
-        """Set cell walls to closed (15 = all walls) and update neighbors."""
-        self.cell[x][y].walls = 15
-        self.cell[x][y].visited = True
-        self.cell[x][y].paint = True
-        self.cell[x + 1][y].add_wall(Wall.TOP)
-        self.cell[x][y + 1].add_wall(Wall.LEFT)
-        self.cell[x][y - 1].add_wall(Wall.RIGHT)
-        self.cell[x - 1][y].add_wall(Wall.BOTTOM)
-
-    def write_number(self):
-        """Draw a pattern in the center of the maze (decorative feature)."""
-        row = (self.maze.rows // 2)
-        col = (self.maze.cols // 2)
-        i = 0
-        while i < self.maze.rows:
-            j = 0
-            while j < self.maze.cols:
-                if i == row and (col < j <= col + 3 or col - 3 <= j < col):
-                    self.cell[i][j].walls = 15
-                    self.fix_walls(i, j)
-                if i == row - 2 and (j == col - 3 or  col < j <= col + 3):
-                    self.cell[i][j].walls = 15
-                    self.fix_walls(i, j)
-                if i == row - 1 and (j == col - 3 or j == col + 3):
-                    self.cell[i][j].walls = 15
-                    self.fix_walls(i, j)
-                if i == row + 1 and (j == col + 1 or j == col - 1):
-                    self.cell[i][j].walls = 15
-                    self.fix_walls(i, j)
-                    self.cell[i][j].visited = True
-                if i == row + 2 and (j == col - 1 or col < j <= col + 3):
-                    self.cell[i][j].walls = 15
-                    self.fix_walls(i, j)
-                j += 1
-            i += 1
 
     def generate(self, x = 0, y = 0):
         """Recursively generate maze using DFS from position (x, y)."""
@@ -143,7 +105,6 @@ class Dfs:
                         self.generate(x, y - 1)
                 else:
                     self.update_walls(diranction, x, y)
-
 
     def generate_dfs(self):
         """Main entry point: generate the maze with DFS algorithm."""

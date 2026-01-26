@@ -30,7 +30,7 @@ class Matrix:
             for j in range(self.cols):
                 cell = self.create_cell(i, j)
                 self.add_cell(cell, i)
-    
+                
     def get_matrix(self):
         """Return the 2D cell matrix."""
         return self._matrix

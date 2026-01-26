@@ -5,7 +5,7 @@ class Cell:
     def __init__(self,x : int , y : int) -> None:
         self.location = (x, y)
         self.visited = False
-        self._walls = 15   
+        self._walls = 15
         self.paint = False
 
     def remove_wall(self, wall : Wall) -> None:
