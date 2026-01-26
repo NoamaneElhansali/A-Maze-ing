@@ -67,7 +67,8 @@ def run_curses(grid, path):
                     stdscr.addstr(i + 1, j, "█")         
                 else:
                     stdscr.addstr(i + 1, j, " ")
-                
+                if cell.paint:
+                    stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1))
                 # if cell.location in path:
                 #     stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1))
 
@@ -99,8 +100,7 @@ if __name__ == "__main__":
     except ParseError as e:
         sys.exit(f"Failed to read maze config: {e}")
     matrix = Matrix(data["WIDTH"], data["HEIGHT"])
-    matrix.generate_grid()
-    grid = matrix.get_matrix()
+    grid = matrix.generate_grid()
     maze = Maze(grid, data)
     maze.create_maze("PRIM")
     path = maze.solve_maze()
