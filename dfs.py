@@ -150,7 +150,6 @@ class Dfs:
         """Main entry point: generate the maze with DFS algorithm."""
         self.write_number()
         self.generate()
-        self.write_number()
 
 
     # TODO: still working on it 
