@@ -13,7 +13,7 @@ class Maze:
         self.cols = data["HEIGHT"]
         self.entry = data["ENTRY"]
         self.exit = data["EXIT"]
-        self.seed = random.Random(data["SEED"])
+        self.seed = random.Random(None)
         self.perfect = data["PERFECT"]
 
     def create_maze(self, algo):

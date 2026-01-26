@@ -1,58 +1,47 @@
-import random
-from typing import List, Tuple
 from enums import Wall
 
 
 class Dfs:
-    """Depth-First Search maze generator and solver."""
-    
     def __init__(self, maze):
         self.maze = maze
-        self.cell = self.maze.matrix  # 2D grid of cells
+        self.cell = self.maze.matrix
 
-    def choose_dir(self, neighbor, x, y):
-        """Mark unvisited neighbors as available directions."""
-        if x - 1 >= 0 and not self.cell[x - 1][y].visited:
-            neighbor["top"] = 1
-        if y + 1 < self.maze.cols and not self.cell[x][y + 1].visited:
-            neighbor["right"] = 1
-        if x + 1 < self.maze.rows and not self.cell[x + 1][y].visited:
-            neighbor["bottom"] = 1
-        if y - 1 >= 0 and not self.cell[x][y - 1].visited:
-            neighbor["left"] = 1
-    
-    def update_walls(self, diranction, x, y):
-        """Remove walls between current cell and neighbor, then recurse."""
-        if diranction == "right" and not self.cell[x][y + 1].visited:
-            self.cell[x][y].remove_wall(Wall.RIGHT)
-            self.cell[x][y + 1].remove_wall(Wall.LEFT)
-            self.generate(x, y + 1)
-        elif diranction == "top" and not self.cell[x - 1][y].visited:
-            self.cell[x][y].remove_wall(Wall.TOP)
-            self.cell[x - 1][y].remove_wall(Wall.BOTTOM)
-            self.generate(x -1, y)
-        elif diranction == "bottom" and not self.cell[x + 1][y].visited:
-            self.cell[x][y].remove_wall(Wall.BOTTOM)
-            self.cell[x + 1][y].remove_wall(Wall.TOP)
-            self.generate(x + 1, y)
-        elif diranction == "left" and not self.cell[x][y - 1].visited:
-            self.cell[x][y].remove_wall(Wall.LEFT)
-            self.cell[x][y - 1].remove_wall(Wall.RIGHT)
-            self.generate(x, y - 1)
+    def checker(self, x, y):
+        return x >= 0 <= y and x < self.maze.rows and y < self.maze.cols
 
-    def generate(self, x = 0, y = 0):
-        """Recursively generate maze using DFS from position (x, y)."""
-        # Bounds check
+    def valid_diraction(self, neighbors, x, y, perfect):
+        directions = {
+            "top": (-1, 0),
+            "right": (0, 1),
+            "bottom": (1, 0),
+            "left": (0, -1),
+        }
+
+        for direction, (i, j) in directions.items():
+            dx = i + x
+            dy = j + y
+            condition = self.checker(dx, dy)
+
+            if perfect:
+                add_dir = condition and not self.cell[dx][dy].visited
+            else:
+                if self.maze.seed.random() < 0.2:
+                    add_dir = condition and not self.cell[dx][dy].in_pattern
+                else:
+                    add_dir = condition and not self.cell[dx][dy].visited
+
+            if add_dir:
+                neighbors[direction] = 1
+
+    def generate(self, x=0, y=0):
         if x < 0 or x >= self.maze.rows or y < 0 or y >= self.maze.cols:
             return
 
-        # Skip already visited cells
         if self.cell[x][y].visited:
             return
 
-        self.cell[x][y].seen(True)
+        self.cell[x][y].visited = True
 
-        # Track available neighbor directions
         neighbors = {
             "top": 0,
             "right": 0,
@@ -60,54 +49,39 @@ class Dfs:
             "left": 0
         }
 
-        if self.maze.perfect:
-            # Perfect maze: only visit unvisited neighbors
-            self.choose_dir(neighbors, x, y)
-        else:
-            # Imperfect maze: 20% chance to allow any valid direction
-            if self.maze.seed.random() < 0.1:
-                if x - 1 >= 0:
-                    neighbors["top"] = 1
-                if y + 1 < self.maze.cols:
-                    neighbors["right"] = 1
-                if x + 1 < self.maze.rows:
-                    neighbors["bottom"] = 1
-                if y - 1 >= 0:
-                    neighbors["left"] = 1
-            else:
-                self.choose_dir(neighbors, x , y)
+        self.valid_diraction(neighbors, x, y, self.maze.perfect)
 
-        # Shuffle directions for randomized maze generation
-        diractions = [k for k,v in neighbors.items() if v == 1]
-        self.maze.seed.shuffle(diractions)
+        directions = [
+            direction for direction, value in neighbors.items() if value == 1
+            ]
+        self.maze.seed.shuffle(directions)
 
-        # Explore each direction
-        for diranction in diractions:
-            if self.maze.perfect:
-                self.update_walls(diranction, x, y)
+        for direction in directions:
+            self.update_walls(direction, x, y, self.maze.perfect)
+
+    def update_walls(self, direction, x, y, perfect):
+        directions = {
+            "top": [(-1, 0), Wall.TOP, Wall.BOTTOM],
+            "right": [(0, 1), Wall.RIGHT, Wall.LEFT],
+            "bottom": [(1, 0), Wall.BOTTOM, Wall.TOP],
+            "left": [(0, -1), Wall.LEFT, Wall.RIGHT]
+        }
+        for way, (location, wall, opposite) in directions.items():
+            dx = x + location[0]
+            dy = y + location[1]
+
+            if perfect:
+                res = way == direction and not self.cell[dx][dy].visited
             else:
-                if self.maze.seed.random() < 0.05:
-                    if diranction == "right":
-                        self.cell[x][y].remove_wall(Wall.RIGHT)
-                        self.cell[x][y + 1].remove_wall(Wall.LEFT)
-                        self.generate(x, y + 1)
-                    elif diranction == "top":
-                        self.cell[x][y].remove_wall(Wall.TOP)
-                        self.cell[x - 1][y].remove_wall(Wall.BOTTOM)
-                        self.generate(x -1, y)
-                    elif diranction == "bottom":
-                        self.cell[x][y].remove_wall(Wall.BOTTOM)
-                        self.cell[x + 1][y].remove_wall(Wall.TOP)
-                        self.generate(x + 1, y)
-                    elif diranction == "left":
-                        self.cell[x][y].remove_wall(Wall.LEFT)
-                        self.cell[x][y - 1].remove_wall(Wall.RIGHT)
-                        self.generate(x, y - 1)
+                if self.maze.seed.random() < 0.1:
+                    res = way == direction and not self.cell[dx][dy].in_pattern
                 else:
-                    self.update_walls(diranction, x, y)
+                    res = way == direction and not self.cell[dx][dy].visited
+
+            if res:
+                self.cell[x][y].remove_wall(wall)
+                self.cell[dx][dy].remove_wall(opposite)
+                self.generate(dx, dy)
 
     def generate_dfs(self):
-        """Main entry point: generate the maze with DFS algorithm."""
-        self.write_number()
         self.generate()
-        self.write_number()
