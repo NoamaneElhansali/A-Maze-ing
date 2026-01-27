@@ -22,7 +22,7 @@ class Bfs:
             dx = x + direction[0]
             dy = y + direction[1]
 
-            if (0 <= dx > self.maze.rows and 0 <= dy < self.maze.cols):
+            if (0 <= dx < self.maze.rows and 0 <= dy < self.maze.cols):
                 if (not self.cell[dx][dy].has_wall(wall) and
                         self.cell[dx][dy].location not in visited):
                     directions.append(self.cell[dx][dy].location)

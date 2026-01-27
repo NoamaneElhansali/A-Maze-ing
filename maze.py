@@ -1,8 +1,6 @@
 from dfs import Dfs
 from bfs import Bfs
 import random
-import configParse as ConfigParse
-from  ErrorHandler import ParseError
 from PrimAlgo import PrimAlgo
 
 

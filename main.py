@@ -2,7 +2,6 @@ from maze import Maze
 from matrix import Matrix
 from output_file import maze_info
 from configParse import ConfigParse
-from ErrorHandler import ParseError
 from enums import Wall
 import curses
 import sys
@@ -106,8 +105,8 @@ if __name__ == "__main__":
     grid = matrix.generate_grid()
     maze = Maze(grid, data)
     maze.create_maze(data.ALGO)
-    # path = maze.solve_maze()
-    # hex = maze_info(grid)
-    # h = hex.to_hex()
-    # hex.print_to_file(h, data["ENTRY"], data["EXIT"], path)
+    path = maze.solve_maze()
+    hex = maze_info(grid)
+    h = hex.to_hex()
+    hex.print_to_file(h, data.ENTRY, data.EXIT, path)
     run_curses(grid)

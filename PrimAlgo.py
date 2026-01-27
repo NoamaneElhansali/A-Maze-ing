@@ -81,7 +81,7 @@ class PrimAlgo:
 
             for nx, ny, _, _ in self.neighbors(x, y):
                 if not self.is_visited(nx, ny) \
-                 and not self.is_in_pattern(nx, ny):
+                    and not self.is_in_pattern(nx, ny):
                     self.frontier.append((nx, ny, x, y))
 
     def generate_maze(self):
