@@ -1,4 +1,4 @@
-from Cell import Cell
+from core.Cell import Cell
 
 
 class Matrix:
