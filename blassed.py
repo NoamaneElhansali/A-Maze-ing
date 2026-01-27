@@ -1,5 +1,6 @@
-import curses
+# import curses
 
+<<<<<<< HEAD
 
 def main(stdscr):
     curses.curs_set(0)
@@ -57,7 +58,10 @@ def main(stdscr):
     
 
 
-curses.wrapper(main)
+# curses.wrapper(main)
 
-
-
+# class DisplayMaze:
+#     def __init__(self):
+#         pass
+    
+#     def 

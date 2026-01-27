@@ -102,7 +102,7 @@ if __name__ == "__main__":
     matrix = Matrix(data["WIDTH"], data["HEIGHT"])
     grid = matrix.generate_grid()
     maze = Maze(grid, data)
-    maze.create_maze("PRIM")
+    maze.create_maze(data["ALGO"])
     path = maze.solve_maze()
     hex = maze_info(grid)
     h = hex.to_hex()

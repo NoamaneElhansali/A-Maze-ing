@@ -145,7 +145,6 @@ class Dfs:
                     self.update_walls(diranction, x, y)
 
 
-    
     def generate_dfs(self):
         """Main entry point: generate the maze with DFS algorithm."""
         self.write_number()
@@ -199,4 +198,5 @@ class Dfs:
                 parent[self.cell[x][y + 1].location] = cur
         
         return diractions
+
 

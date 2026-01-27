@@ -61,21 +61,21 @@ class Bfs:
 
     def make_path(self, path):
         way = ""
-        x , y = path[0]
+        x, y = path[0]
         for p in path:
-            i , j = p
+            i, j = p
             if i > x:
-                way += "N"
+                way += "S"
                 x = i
             elif i < x:
-                way += "E"
-                i = x
+                way += "N"
+                x = i
             elif j > y:
                 way += "W"
-                j = y
+                y = j
             elif j < y:
-                way += "S"
-                j = y
+                way += "E"
+                y = j
         return way
 
 

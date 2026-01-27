@@ -9,7 +9,8 @@ class ConfigParse():
         "EXIT",
         "PERFECT",
         "OUTPUT_FILE",
-        "SEED"
+        "SEED",
+        "ALGO"
     ]
 
     def __init__(self, filename: str):
@@ -106,6 +107,21 @@ class ConfigParse():
                 self.data[key] = value
             else:
                 raise ParseError("wrong value")
+        elif key == "ALGO":
+            if value == "DFS" or value == "PRIM":
+                self.data[key] = value
+            else:
+                raise ParseError("wrong value")
+        # elif key == "SEED":
+        #     if value is None:
+        #         self.data[key] = None
+        #     else:
+        #         try:
+        #             num = int(value)
+        #             self.data[key] = num
+        #         except ValueError:
+        #             raise ParseError("wrong value")
+
 
     def check_keys(self):
         missing = set(self.data.keys()) == set(self.KEYS)
