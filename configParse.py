@@ -1,9 +1,10 @@
 from typing import Optional
-from pydantic import BaseModel, model_validator, Field, ValidationError
+from pydantic import BaseModel, model_validator, Field
+
 
 class CheckConfig(BaseModel):
-    WIDTH: int = Field(..., gt= 10, lt=50)
-    HEIGHT: int = Field(..., gt= 10, lt=50)
+    WIDTH: int = Field(..., gt=10, lt=50)
+    HEIGHT: int = Field(..., gt=10, lt=50)
     ENTRY: tuple[int, int]
     EXIT: tuple[int, int]
     OUTPUT_FILE: str
@@ -15,27 +16,22 @@ class CheckConfig(BaseModel):
         if not (0 <= x < self.HEIGHT and 0 <= i < self.HEIGHT
                 and 0 <= y < self.WIDTH and 0 <= j < self.WIDTH):
             raise ValueError("Error : wrong entry or exit value")
-        
+
     @staticmethod
     def algo_check(algo):
         if algo not in ["DFS", "PRIM"]:
             raise ValueError("Error : wrong algo name")
-    
-    @staticmethod
-    def check_size(width, height):
-        if width < 10 or height < 10:
-            raise ValueError("Error: size of the maze is too small")
 
     @model_validator(mode="after")
     def checker(self):
         x, y = self.ENTRY
         i, j = self.EXIT
 
-        self.enter_exit(x,y,i,j)
+        self.enter_exit(x, y, i, j)
         self.algo_check(self.ALGO)
-        self.check_size(self.WIDTH, self.HEIGHT)
-        
+
         return self
+
 
 class ConfigParse:
     def __init__(self, filepath):
@@ -53,7 +49,7 @@ class ConfigParse:
         "ALGO"
     }
 
-    def parse(self):
+    def get_data(self):
         with open(self.filepath, "r") as file:
             for line in file:
                 line = line.strip()
@@ -64,7 +60,7 @@ class ConfigParse:
                 line = line.split("=")
                 if len(line) < 2:
                     raise ValueError("Error: miss key or value")
-                
+
                 key, value = line
                 if key not in self.KEYS:
                     raise ValueError("Error : wrong key value")
@@ -78,11 +74,9 @@ class ConfigParse:
                     else:
                         self.data[key] = value
 
-
             if not self.validation(self.data):
                 raise ValueError("Error: missing key")
             return CheckConfig(**self.data)
-            
 
     def validation(self, dic_created,):
         for k in self.KEYS:
@@ -91,13 +85,3 @@ class ConfigParse:
             if k not in dic_created:
                 return False
         return True
-
-# def m():
-#     try:
-#         config = ConfigParse("config.txt")
-#         data = config.parse()
-#         print(data.ENTRY)
-#     except ValidationError as e:
-#         print(e)
-
-# m()

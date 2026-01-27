@@ -6,6 +6,8 @@ from ErrorHandler import ParseError
 from enums import Wall
 import curses
 import sys
+from pydantic import ValidationError
+
 
 
 #still working on it 
@@ -47,7 +49,7 @@ def print_maze(grid, width, height):
         print(bottom_str)
 
 
-def run_curses(grid, path):
+def run_curses(grid, path=None):
     def main(stdscr):
         stdscr.clear()
         curses.start_color()
@@ -97,15 +99,15 @@ if __name__ == "__main__":
         sys.exit("Error : wrong number of args")
     try:
         config = ConfigParse(sys.argv[1])
-        data = config.get_config()
-    except ParseError as e:
+        data = config.get_data()
+    except (ValidationError, ValueError) as e:
         sys.exit(f"Failed to read maze config: {e}")
-    matrix = Matrix(data["WIDTH"], data["HEIGHT"])
+    matrix = Matrix(data.WIDTH, data.HEIGHT)
     grid = matrix.generate_grid()
     maze = Maze(grid, data)
-    maze.create_maze(data["ALGO"])
-    path = maze.solve_maze()
-    hex = maze_info(grid)
-    h = hex.to_hex()
-    hex.print_to_file(h, data["ENTRY"], data["EXIT"], path)
-    run_curses(grid, path)
+    maze.create_maze(data.ALGO)
+    # path = maze.solve_maze()
+    # hex = maze_info(grid)
+    # h = hex.to_hex()
+    # hex.print_to_file(h, data["ENTRY"], data["EXIT"], path)
+    run_curses(grid)

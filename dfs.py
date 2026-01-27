@@ -25,7 +25,7 @@ class Dfs:
             if perfect:
                 add_dir = condition and not self.cell[dx][dy].visited
             else:
-                if self.maze.seed.random() < 0.2:
+                if self.maze.seed.random() < 0.1:
                     add_dir = condition and not self.cell[dx][dy].in_pattern
                 else:
                     add_dir = condition and not self.cell[dx][dy].visited
