@@ -1,36 +1,33 @@
 from enums import Wall
+
+
 class Bfs:
 
     def __init__(self, maze):
         self.maze = maze
         self.cell = self.maze.matrix
-    
+
     def set_directions(self, cur, visited, parent):
+        data = {
+            "top": [(-1, 0), Wall.BOTTOM],
+            "right": [(0, 1), Wall.LEFT],
+            "bottom": [(1, 0), Wall.TOP],
+            "left": [(0, -1), Wall.RIGHT]
+        }
+
         directions = []
         x, y = cur
-        if x - 1 >= 0:
-            if not self.cell[x - 1][y].has_wall(Wall.BOTTOM) and self.cell[x - 1][y].location not in visited:
-                directions.append(self.cell[x - 1][y].location)
-                parent[self.cell[x - 1][y].location] = cur
-                visited.add(self.cell[x - 1][y].location)
 
-        if x + 1 < self.maze.rows:
-            if not self.cell[x + 1][y].has_wall(Wall.TOP) and self.cell[x + 1][y].location not in visited:
-                directions.append(self.cell[x + 1][y].location)
-                parent[self.cell[x + 1][y].location] = cur
-                visited.add(self.cell[x + 1][y].location)
+        for (direction, wall) in data.values():
+            dx = x + direction[0]
+            dy = y + direction[1]
 
-        if y - 1 >= 0:
-            if not self.cell[x][y - 1].has_wall(Wall.RIGHT) and self.cell[x][y - 1].location not in visited:
-                directions.append(self.cell[x][y - 1].location)
-                parent[self.cell[x][y - 1].location] = cur
-                visited.add(self.cell[x][y - 1].location)
-
-        if y + 1 < self.maze.cols:
-            if not self.cell[x][y + 1].has_wall(Wall.LEFT) and self.cell[x][y + 1].location not in visited:
-                directions.append(self.cell[x][y + 1].location)
-                parent[self.cell[x][y + 1].location] = cur
-                visited.add(self.cell[x][y + 1].location)
+            if (0 <= dx > self.maze.rows and 0 <= dy < self.maze.cols):
+                if (not self.cell[dx][dy].has_wall(wall) and
+                        self.cell[dx][dy].location not in visited):
+                    directions.append(self.cell[dx][dy].location)
+                    parent[self.cell[dx][dy].location] = cur
+                    visited.add(self.cell[dx][dy].location)
 
         return directions
 
