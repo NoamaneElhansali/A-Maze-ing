@@ -10,6 +10,7 @@ class PrimAlgo:
         self.seed = maze_p.seed
         self.grid = maze_p.matrix
         self.start = self.get_start()
+        self.perfect = maze_p.perfect
 
     def neighbors(self, x: int, y: int) -> list:
         n = []
@@ -38,10 +39,14 @@ class PrimAlgo:
         self.visited(self.start)
 
         for nx, ny, _, _ in self.neighbors(start_x, start_y):
-            self.frontier.append((nx, ny, start_x, start_y))
+            if not self.is_visited(nx, ny) and not self.is_in_pattern(nx, ny):
+                self.frontier.append((nx, ny, start_x, start_y))
 
     def is_visited(self, x, y):
         return self.grid[x][y].visited
+
+    def is_in_pattern(self, x, y):
+        return self.grid[x][y].in_pattern
 
     def remove_wall_between(self, current_x, current_y,
                             parent_x, parent_y):
@@ -75,17 +80,25 @@ class PrimAlgo:
             self.visited((x, y))
 
             for nx, ny, _, _ in self.neighbors(x, y):
-                if not self.is_visited(nx, ny):
+                if not self.is_visited(nx, ny) \
+                 and not self.is_in_pattern(nx, ny):
                     self.frontier.append((nx, ny, x, y))
 
     def generate_maze(self):
-        self.add_pattern()
         self.prim_algo()
-        # for i, row in enumerate(self.grid):
-        #     for j, cell in enumerate(row):
-        #         print(cell._walls, end=",")
-        #     print()
-        self.add_pattern()
+        if not self.perfect:
+            self.loop_for_not_perfect(0.2)
+
+    def loop_for_not_perfect(self, probability: float = 0.1):
+        for x in range(0, self.width - 1):
+            for y in range(0, self.height - 1):
+                if self.seed.random() < probability:
+                    neighbors = self.neighbors(x, y)
+                    nx, ny, _, _ = self.seed.choice(neighbors)
+                    if self.is_visited(x, y) and self.is_visited(nx, ny) \
+                            and not self.is_in_pattern(x, y) and not \
+                            self.is_in_pattern(nx, ny):
+                        self.remove_wall_between(x, y, nx, ny)
 
     def lock_cell(self, x, y):
         cell = self.grid[x][y]
@@ -101,19 +114,3 @@ class PrimAlgo:
             self.grid[x][y + 1].add_wall(Wall.LEFT)
         if y - 1 >= 0:
             self.grid[x][y - 1].add_wall(Wall.RIGHT)
-
-    def add_pattern(self):
-        top_y = (self.height - 5) // 2
-        top_x = (self.width - 7) // 2
-        pattern_42 = [
-            [1, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 1],
-            [1, 1, 1, 0, 1, 1, 1],
-            [0, 0, 1, 0, 1, 0, 0],
-            [0, 0, 1, 0, 1, 1, 1]
-        ]
-
-        for y, row in enumerate(pattern_42):
-            for x, col in enumerate(row):
-                if col == 1:
-                    self.lock_cell(top_y + y, top_x + x)
