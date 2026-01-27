@@ -1,4 +1,5 @@
 from enums import Wall
+import time
 
 
 class Dfs:
@@ -81,6 +82,8 @@ class Dfs:
             if res:
                 self.cell[x][y].remove_wall(wall)
                 self.cell[dx][dy].remove_wall(opposite)
+                self.maze.draw_grid(self.cell)
+                time.sleep(0.03)
                 self.generate(dx, dy)
 
     def generate_dfs(self):

@@ -7,7 +7,7 @@ from PrimAlgo import PrimAlgo
 
 
 class Maze:
-    def __init__(self, matrix, data):
+    def __init__(self, matrix, data, draw_grid):
         self.matrix = matrix
         self.rows = data.WIDTH
         self.cols = data.HEIGHT
@@ -15,6 +15,7 @@ class Maze:
         self.exit = data.EXIT
         self.seed = random.Random(data.SEED)
         self.perfect = data.PERFECT
+        self.draw_grid = draw_grid
 
     def create_maze(self, algo):
         if algo == "DFS":

@@ -7,7 +7,8 @@ from enums import Wall
 import curses
 import sys
 from pydantic import ValidationError
-
+from render_maze import Display
+import curses
 
 
 #still working on it 
@@ -71,7 +72,8 @@ def run_curses(grid, path=None):
                     stdscr.addstr(i + 1, j, " ")
 
                 if cell.paint:
-                    stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1) | curses.A_DIM)
+                    stdscr.addstr(i + 1, j + 1, "███",
+                                  curses.color_pair(1) | curses.A_DIM)
                 # if cell.location in path:
                 #     stdscr.addstr(i + 1, j + 1, "███", curses.color_pair(1))
 
@@ -93,6 +95,62 @@ def run_curses(grid, path=None):
         stdscr.getch()
     curses.wrapper(main)
 
+# def main(stdscr):
+#     curses.curs_set(0)
+#     curses.cbreak()
+#     curses.noecho()
+#     curses.start_color()
+#     curses.use_default_colors()
+#     stdscr.keypad(True)
+
+#     curses.init_pair(1, curses.COLOR_GREEN, -1)
+
+#     display = Display([], stdscr)
+#     display.create_screen()
+#     # time.sleep(1)
+#     display.screen_output_maze()
+#     display.screen_status()
+#     display.screen_control()
+#     display.screen_maze(0)
+#     curses.napms(2000)
+#     display.screen_maze(1)
+#     curses.doupdate()
+
+#     while True:
+#         display.controle(stdscr.getch())
+
+
+# curses.wrapper(main)
+
+def start_display():
+    def main(stdscr):
+        curses.curs_set(0)
+        curses.cbreak()
+        curses.noecho()
+        curses.start_color()
+        curses.use_default_colors()
+        stdscr.keypad(True)
+
+        curses.init_pair(1, curses.COLOR_GREEN, -1)
+        matrix = Matrix(data.WIDTH, data.HEIGHT)
+        # grid = matrix.generate_grid()
+        # maze = Maze(grid, data)
+        # maze.create_maze(data.ALGO)
+        display = Display(matrix, data, stdscr)
+        display.create_screen()
+        # time.sleep(1)
+        display.screen_output_maze()
+        display.screen_status()
+        display.screen_control()
+        display.screen_maze(0)
+        curses.napms(2000)
+        display.screen_maze(1)
+        curses.doupdate()
+
+        while True:
+            display.controle(stdscr.getch())
+    curses.wrapper(main)
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
@@ -102,12 +160,9 @@ if __name__ == "__main__":
         data = config.get_data()
     except (ValidationError, ValueError) as e:
         sys.exit(f"Failed to read maze config: {e}")
-    matrix = Matrix(data.WIDTH, data.HEIGHT)
-    grid = matrix.generate_grid()
-    maze = Maze(grid, data)
-    maze.create_maze(data.ALGO)
     # path = maze.solve_maze()
     # hex = maze_info(grid)
     # h = hex.to_hex()
     # hex.print_to_file(h, data["ENTRY"], data["EXIT"], path)
-    run_curses(grid)
+    # run_curses(grid)
+    start_display()

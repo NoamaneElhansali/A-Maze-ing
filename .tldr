@@ -42,8 +42,8 @@
 			"typeName": "pointer"
 		},
 		{
-			"x": 0,
-			"y": 0,
+			"x": 301.5128940943687,
+			"y": 59.409501291544814,
 			"z": 1,
 			"meta": {},
 			"id": "camera:page:page",
@@ -205,6 +205,37 @@
 			"typeName": "shape"
 		},
 		{
+			"x": -165.51289409436868,
+			"y": 142.5904987084552,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:cQwd4YFZzR4V2mjIhV7S5",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"path": "AAAAAAAAAAAAAAA/"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aJeqZ2mV",
+			"typeName": "shape"
+		},
+		{
 			"editingShapeId": null,
 			"croppingShapeId": null,
 			"selectedShapeIds": [],
@@ -216,6 +247,37 @@
 			"id": "instance_page_state:page:page",
 			"pageId": "page:page",
 			"typeName": "instance_page_state"
+		},
+		{
+			"x": -147.51289409436868,
+			"y": 124.59049870845519,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:qVyx3WtIHN4zrw7PZt10h",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"path": "AAAAAAAAAAAAAAA/AAAAQAAAADwAQAAAAAAAQgAAAAAAPAAAADwAQgAAAAAAPAAAAAAAQAAAADwAQgAAAAAAPAAAAAAAQgAAAAAAPAAAAAAAPAAAAAAAQgAAAAAAPAAAAAAAQAAAAAAAQgAAAAAAPAAAAAAAQgAAAAAAQAAAAAAAPAAAAAAAQgAAAAAAPAAAAAAAPAAAAAAAQAAAAAAAPAAAALwAPAAAAMAAAAAAAMAAAAAAAMIAAAAAALwAAAAAALwAPAAAAMAAAAAAALwAAAAAALwAAAAAAMAAAAAAALwAAAAAALwAAAAAALwAAAAAALwAAAAAALwAQAAAAMAAvAAA"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aI7Kt1UG",
+			"typeName": "shape"
 		},
 		{
 			"x": 601.171875,
@@ -523,12 +585,12 @@
 			"isFocusMode": false,
 			"exportBackground": true,
 			"isDebugMode": false,
-			"isToolLocked": false,
+			"isToolLocked": true,
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1381.6666259765625,
-				"h": 563.3333129882812
+				"w": 1632,
+				"h": 756
 			},
 			"insets": [
 				false,
@@ -543,7 +605,7 @@
 			"isChatting": false,
 			"highlightedUserIds": [],
 			"isFocused": true,
-			"devicePixelRatio": 1.2000000476837158,
+			"devicePixelRatio": 1,
 			"isCoarsePointer": false,
 			"isHoveringCanvas": true,
 			"openMenus": [],
@@ -615,6 +677,37 @@
 			},
 			"parentId": "page:page",
 			"index": "aEAUT3UO",
+			"typeName": "shape"
+		},
+		{
+			"x": -174.51289409436868,
+			"y": 122.59049870845519,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:updiBL5Z2vvaBO_knht2E",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"path": "AAAAAAAAAAAAAAA/AAAARQAAAACASAAAAAAATAAAAABATQAAAACATQAAAACATgAAAACATgAAAAAATwAAAACATwAAAACATwAAAAAATwAAAACATgAAAACATgAAAAAATgAAAACATQAAAACASwAAAACASgAAAACASgAAAAAARwAAAAAARAAAAAAARQAAAAAARQAAAAAARAAAALwAPAAAAAAAQgAAALwAPAAAAEAAvAAAAEIAAAAAAEQAvAAAgEgAwgAAgEkAwAAAgEsAvAAAQE0AAAAAgE0AAAAAAE8AAAAAgE4AAAAAgE0AAAAAAE0AAAAAAEoAAAAAgEoAAAAAgEkAAAAAgEkAAAAAgEkAAAAAgEsAAAAAgEkAAAAAgEsAAAAAAEoAAAAAAEkAAAAAgEgAwAAAAEUAAAAAAEIAwAAAADwAAAAAADwAAAAAADwAAAAAADwAAAAAAEAAAAAAAEIAAAAAAEQAAAAAAEYAvAAAAEQAAAAAAEIAvAAAAEAAAAAAADwAAAAAAEAAAAAAAEAAAAAAAEAAvAAAADwAAAAAADwAAAAAAEAAAAAAAEIAAAAAAEIAAAAAAEIAAAAAAEIAwAAAAEAAAAAAADwAvAAAADwAAAAAAEAAAAAAADwAAAAAADwAAAAAADwAAAAAADwAvAAAAAAAwAAAAAAAvAAAAAAAxAAAAAAAwgAAAAAAxgAAALwAxgAAAMAAygAAAMKAyAAAAAAAyAAAAMKAywAAAMbAzAAAAMeAywAAAMQAywAAAMAAzAAAAMIAzAAAAMAAygAAALyAygAAAMCAyAAAAMUAygAAAMIAygAAAMWAygAAAMAAygAAAMSAyQAAAMAAyQAAAAAAxwAAALwAyAAAAMAAxwAAALwAyAAAALwAxwAAAMAAyAAAALwAxQAAALwAxgAAAAAAxAAAAAAAxAAAAMAAwgAAALwAxQAAAAAAxQAAAAAAxQAAALwAxAAAAAAAwgAAALwAxgAAAAAAxQAAAMAAxQAAALwAxQAAAAAAwAAAAAAAwAAAALwAwAAAAAAAwgAAALwAwgAAAAAAwgAAAAAAwAAAAAAAwgAAAAAAwAAAAAAAxAAAAAAAvAAAAAAAwgAAALwAvAAAALwAAAAAALwAAAAAAMAAvAAAAMUAAAAAAMYAwAAAAMkAAAAAgMkAwgAAgMoAAAAAgMkAAAAAQMwAAAAAwMwAAAAAAM0AAAAAgM0AAAAAAM0AAAAAQM0AAAAAgM0AQAAAgMsARAAAAMsAAAAAgMkARQAAgMkAAAAAAMcAPAAAAMcAAAAAAMQAAAAAAMUAAAAAAMQAAAAAAMUAAAAAAMQAAAAAAMIAAAAAAMQAAAAAAMIAAAAAAMIAPAAAAMUAQgAAAMIAAAAAAMIAAAAAAMIAPAAAAMUAAAAAAMIAAAAAAMQAPAAAAMIAAAAAALwAAAAA"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aHbTDYvV",
 			"typeName": "shape"
 		}
 	]

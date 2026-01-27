@@ -16,6 +16,9 @@ class Matrix:
     def create_cell(self, x, y):
         """Factory method to create a new Cell at position (x, y)."""
         return Cell(x, y)
+    
+    def reset_matrix(self):
+        self._matrix = []
 
     def generate_rows(self, rows):
         """Initialize empty rows in the matrix."""
