@@ -1,8 +1,8 @@
-from maze import Maze
-from matrix import Matrix
-from output_file import maze_info
-from configParse import ConfigParse
-from enums import Wall
+from maze.maze import Maze
+from core.matrix import Matrix
+from input_output.output_file import maze_info
+from input_output.configParse import ConfigParse
+from core.enums import Wall
 import curses
 import sys
 from pydantic import ValidationError

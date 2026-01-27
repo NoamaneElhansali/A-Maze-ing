@@ -1,5 +1,5 @@
 # from maze import Maze
-from enums import Wall
+from core.enums import Wall
 
 
 class PrimAlgo:

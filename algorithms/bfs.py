@@ -1,4 +1,4 @@
-from enums import Wall
+from core.enums import Wall
 
 
 class Bfs:

@@ -1,7 +1,7 @@
-from dfs import Dfs
-from bfs import Bfs
+from algorithms.dfs import Dfs
+from algorithms.bfs import Bfs
 import random
-from PrimAlgo import PrimAlgo
+from algorithms.PrimAlgo import PrimAlgo
 
 
 class Maze:
