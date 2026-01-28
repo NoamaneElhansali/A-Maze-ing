@@ -12,13 +12,13 @@ class CheckConfig(BaseModel):
     ALGO: Optional[str] = "DFS"
     SEED: Optional[int] = None
 
-    def enter_exit(self, x, y, i, j):
+    def enter_exit(self, x: int, y: int, i: int, j: int) -> None:
         if not (0 <= x < self.HEIGHT and 0 <= i < self.HEIGHT
                 and 0 <= y < self.WIDTH and 0 <= j < self.WIDTH):
             raise ValueError("Error : wrong entry or exit value")
 
     @staticmethod
-    def algo_check(algo):
+    def algo_check(algo: str) -> None:
         if algo not in ["DFS", "PRIM"]:
             raise ValueError("Error : wrong algo name")
 
@@ -34,11 +34,11 @@ class CheckConfig(BaseModel):
 
 
 class ConfigParse:
-    def __init__(self, filepath):
+    def __init__(self, filepath: str):
         self.data = {}
         self.filepath = filepath
 
-    KEYS = { 
+    KEYS = {
         "WIDTH",
         "HEIGHT",
         "ENTRY",
@@ -78,7 +78,7 @@ class ConfigParse:
                 raise ValueError("Error: missing key")
             return CheckConfig(**self.data)
 
-    def validation(self, dic_created,):
+    def validation(self, dic_created: dict):
         for k in self.KEYS:
             if k in ["ALGO", "SEED"]:
                 continue
