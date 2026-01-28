@@ -7,8 +7,8 @@ from algorithms.PrimAlgo import PrimAlgo
 class Maze:
     def __init__(self, matrix, data):
         self.matrix = matrix
-        self.rows = data.WIDTH
-        self.cols = data.HEIGHT
+        self.rows = data.HEIGHT
+        self.cols = data.WIDTH
         self.entry = data.ENTRY
         self.exit = data.EXIT
         self.seed = random.Random(data.SEED)
