@@ -29,24 +29,25 @@ class MazeRenderer:
         if path:
             self.path = path
 
-        if not (self.screen.status['Solving'] and flags and self.path):
+        if not (self.screen.statusPanel.status['Solving'] and flags and
+                self.path):
             return
 
         h, w = self.screen.maze_win.getmaxyx()
         top_y = (h - (2 * self.screen.data.HEIGHT)) // 2
         top_x = (w - (4 * self.screen.data.WIDTH)) // 2
 
-        prev = None
-        for y, x in self.path:
+        prev = self.screen.data.ENTRY
+        for y, x in self.path[1::]:
             scr_y = top_y + y * 2 + 1
             scr_x = top_x + x * 3 + 1
-
-            self.screen.maze_win.addstr(
-                scr_y,
-                scr_x,
-                "██",
-                curses.color_pair(2)
-            )
+            if (y, x) != self.screen.data.EXIT:
+                self.screen.maze_win.addstr(
+                    scr_y,
+                    scr_x,
+                    "██",
+                    curses.color_pair(2)
+                )
 
             if prev:
                 py, px = prev
@@ -69,17 +70,17 @@ class MazeRenderer:
         top_y = (h - (2 * self.screen.data.HEIGHT)) // 2
         top_x = (w - (4 * self.screen.data.WIDTH)) // 2
 
-        prev = None
-        for y, x in self.path:
+        prev = self.screen.data.ENTRY
+        for y, x in self.path[1:]:
             scr_y = top_y + y * 2 + 1
             scr_x = top_x + x * 3 + 1
-
-            self.screen.maze_win.addstr(
-                scr_y,
-                scr_x,
-                "  ",
-                curses.color_pair(2)
-            )
+            if (y, x) != self.screen.data.EXIT:
+                self.screen.maze_win.addstr(
+                    scr_y,
+                    scr_x,
+                    "  ",
+                    curses.color_pair(2)
+                )
 
             if prev:
                 py, px = prev
@@ -119,7 +120,8 @@ class MazeRenderer:
             j = 0
             for p, cell in enumerate(row):
                 if cell.has_wall(Wall.TOP):
-                    self.screen.maze_win.addstr(top_y + i, j + top_x, "████")    
+                    self.screen.maze_win.addstr(top_y + i, j + top_x, "████",
+                                                curses.color_pair(1))
                 else:
                     draw_left = (
                         p == 0
@@ -127,51 +129,74 @@ class MazeRenderer:
                         or (pp > 0 and grid[pp - 1][p].has_wall(Wall.LEFT))
                         )
 
-                    self.screen.maze_win.addstr(top_y + i, j + top_x, "█" if draw_left else " ")
-                    self.screen.maze_win.addstr(top_y + i, j + top_x + 1, "   ")
+                    self.screen.maze_win.addstr(top_y + i, j + top_x, "█"
+                                                if draw_left else " ",
+                                                curses.color_pair(1))
+                    self.screen.maze_win.addstr(top_y + i, j + top_x + 1,
+                                                "   ")
                     draw_right = (
                         p == len(row) - 1
                         or cell.has_wall(Wall.RIGHT)
                         or (pp > 0 and grid[pp - 1][p].has_wall(Wall.RIGHT))
                             )
-                    self.screen.maze_win.addstr(i + top_y, j + top_x + 3, "█" if draw_right else " ")
+                    self.screen.maze_win.addstr(i + top_y, j + top_x + 3, "█"
+                                                if draw_right else " ",
+                                                curses.color_pair(1))
 
                 if cell.has_wall(Wall.LEFT):
-                    self.screen.maze_win.addstr(top_y + i + 1, j + top_x, "█")         
+                    self.screen.maze_win.addstr(top_y + i + 1, j + top_x, "█",
+                                                curses.color_pair(1))
                 else:
                     self.screen.maze_win.addstr(top_y + i + 1, j + top_x, " ")
 
                 if cell.paint:
                     self.screen.maze_win.addstr(
                         i + top_y + 1, j + top_x + 1, "██",
-                        curses.color_pair(1) | curses.A_DIM
+                        curses.color_pair(5) | curses.A_DIM
                         )
-                # if cell.location in path:
-                #     self.screen.maze_win.addstr(i + 1, j + 1, "███", curses.color_pair(1))
 
                 if cell.has_wall(Wall.RIGHT):
-                    self.screen.maze_win.addstr(top_y + i + 1, j + top_x + 3, "█")
+                    self.screen.maze_win.addstr(top_y + i + 1, j + top_x + 3,
+                                                "█", curses.color_pair(1))
                 else:
-                    self.screen.maze_win.addstr(top_y + i + 1, j + top_x + 3, " ")
+                    self.screen.maze_win.addstr(top_y + i + 1, j + top_x + 3,
+                                                " ")
 
                 if cell.has_wall(Wall.BOTTOM):
-                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x, "████")
+                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x,
+                                                "████", curses.color_pair(1))
                 else:
                     draw_left = (
                         p == 0
                         or cell.has_wall(Wall.LEFT)
-                        or (pp < len(grid) - 1 and grid[pp + 1][p].has_wall(Wall.LEFT))
+                        or (pp < len(grid) - 1
+                            and grid[pp + 1][p].has_wall(Wall.LEFT))
                         )
 
-                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x, "█" if draw_left else " ")
-                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 1, "   ")
+                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x, "█"
+                                                if draw_left else " ",
+                                                curses.color_pair(1))
+                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 1,
+                                                "   ")
                     draw_right = (
                         p == len(row) - 1
                         or cell.has_wall(Wall.RIGHT)
-                        or (pp < len(grid) - 1 and grid[pp + 1][p].has_wall(Wall.RIGHT))
+                        or (pp < len(grid) - 1
+                            and grid[pp + 1][p].has_wall(Wall.RIGHT))
                             )
-                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 3, "█" if draw_right else " ")
-
+                    self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 3,
+                                                "█" if draw_right else " ",
+                                                curses.color_pair(1))
+                if (p, pp) == self.screen.data.ENTRY:
+                    self.screen.maze_win.addstr(
+                        i + top_y + 1, j + top_x + 1, "██",
+                        curses.color_pair(3) | curses.A_DIM
+                        )
+                if (pp, p) == self.screen.data.EXIT:
+                    self.screen.maze_win.addstr(
+                        i + top_y + 1, j + top_x + 1, "██",
+                        curses.color_pair(4) | curses.A_DIM
+                        )
                 j += 3
             i += 2
         i = 0

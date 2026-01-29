@@ -128,23 +128,29 @@ def start_display():
 
         curses.init_pair(1, curses.COLOR_GREEN, -1)
         curses.init_pair(2, curses.COLOR_BLUE, -1)
+        curses.init_pair(3, curses.COLOR_YELLOW, -1)
+        curses.init_pair(4, curses.COLOR_RED, -1)
+        curses.init_pair(5, curses.COLOR_WHITE, curses.COLOR_BLACK)
         matrix = Matrix(data.WIDTH, data.HEIGHT)
         # grid = matrix.generate_grid()
         # maze = Maze(grid, data)
         # maze.create_maze(data.ALGO)
-        display = Display(matrix, data, stdscr)
-        display.create_screen()
-        # time.sleep(1)
-        display.screen_output_maze()
-        display.screen_status()
-        display.inputController.screen_control()
-        display.screen_maze(0)
-        curses.napms(2000)
-        display.screen_maze(1)
-        curses.doupdate()
+        try:
+            display = Display(matrix, data, stdscr)
+            display.create_screen()
+            # time.sleep(1)
+            display.screen_output_maze()
+            display.statusPanel.screen_status()
+            display.inputController.screen_control()
+            display.generationMaze.screen_maze(0)
+            curses.napms(1500)
+            display.generationMaze.screen_maze(1)
+            curses.doupdate()
 
-        while True:
-            display.inputController.controle(stdscr.getch())
+            while True:
+                display.inputController.controle(stdscr.getch())
+        except Exception as e:
+            sys.exit(f"Error Ecran : {e}")
     curses.wrapper(main)
 
 

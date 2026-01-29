@@ -43,41 +43,57 @@ class InputController:
 
     def controle(self, key):
         status = {
-            ord('1'): lambda: self.screen.status.update({'Algo': 'DFS'}),
-            ord('2'): lambda: self.screen.status.update({'Algo': 'PRIM'}),
+            ord('1'): lambda: self.screen.statusPanel.status.update({'Algo':
+                                                                     'DFS'}),
+            ord('2'): lambda: self.screen.statusPanel.status.update({'Algo':
+                                                                     'PRIM'}),
             ord('q'): lambda: sys.exit("[Finished] successfully"),
             ord('Q'): lambda: sys.exit("[Finished] successfully"),
-            ord('g'): lambda: (self.screen.status.update({'Action': 'GENERATE'}),
-                               self.screen.screen_maze(2)),
-            ord('G'): lambda: (self.screen.status.update({'Action': 'GENERATE'}),
-                               self.screen.screen_maze(2)),
-            ord('s'): lambda: (self.screen.screen_maze(3),
-                               self.screen.status.update({'Action': 'SOLVING'})),
-            ord('S'): lambda: (self.screen.screen_maze(3),
-                               self.screen.status.update({'Action': 'SOLVING'})),
+            ord('g'): lambda: (self.screen.statusPanel.status.update(
+                {'Action': 'GENERATE'}),
+                               self.screen.generationMaze.screen_maze(2)),
+            ord('G'): lambda: (self.screen.statusPanel.status.update(
+                {'Action': 'GENERATE'}),
+                               self.screen.generationMaze.screen_maze(2)),
+            ord('s'): lambda: (self.screen.generationMaze.screen_maze(3),
+                               self.screen.statusPanel.status.update(
+                                   {'Action': 'SOLVING'})),
+            ord('S'): lambda: (self.screen.generationMaze.screen_maze(3),
+                               self.screen.statusPanel.status.update(
+                                   {'Action': 'SOLVING'})),
             ord('r'): lambda: (self.screen.generate_new_grid(),
-                               self.screen.screen_maze(4),
-                               self.screen.status.update({'Action': 'RESET'})),
+                               self.screen.generationMaze.screen_maze(4),
+                               self.screen.statusPanel.status.update(
+                                   {'Action': 'RESET'})),
             ord('R'): lambda: (self.screen.generate_new_grid(),
-                               self.screen.screen_maze(4),
-                               self.screen.status.update({'Action': 'RESET'})),
+                               self.screen.generationMaze.screen_maze(4),
+                               self.screen.statusPanel.status.update(
+                                   {'Action': 'RESET'})),
             ord('d'): lambda: self.screen.mazeRenderer.reset_solve(),
             ord('D'): lambda: self.screen.mazeRenderer.reset_solve(),
-            ord('y'): lambda: self.screen.status.update({'Solving': True}),
-            ord('Y'): lambda: self.screen.status.update({'Solving': True}),
-            ord('n'): lambda: self.screen.status.update({'Solving': False}),
-            ord('N'): lambda: self.screen.status.update({'Solving': False}),
-            ord('o'): lambda: (self.screen.status.update({'Perfect': True}),
-                               setattr(self.data, 'PERFECT', True)),
-            ord('O'): lambda: (self.screen.status.update({'Perfect': True}),
-                               setattr(self.data, 'PERFECT', True)),
-            ord('x'): lambda: (self.screen.status.update({'Perfect': False}),
-                               setattr(self.data, 'PERFECT', False)),
-            ord('X'): lambda: (self.screen.status.update({'Perfect': False}),
-                               setattr(self.data, 'PERFECT', False)),
-            ord('\n'): lambda: self.screen.screen_maze(4)
+            ord('y'): lambda: self.screen.statusPanel.status.update(
+                {'Solving': True}),
+            ord('Y'): lambda: self.screen.statusPanel.status.update(
+                {'Solving': True}),
+            ord('n'): lambda: self.screen.statusPanel.status.update(
+                {'Solving': False}),
+            ord('N'): lambda: self.screen.statusPanel.status.update(
+                {'Solving': False}),
+            ord('o'): lambda: (self.screen.statusPanel.status.update(
+                {'Perfect': True}),
+                               setattr(self.screen.data, 'PERFECT', True)),
+            ord('O'): lambda: (self.screen.statusPanel.status.update(
+                {'Perfect': True}),
+                               setattr(self.screen.data, 'PERFECT', True)),
+            ord('x'): lambda: (self.screen.statusPanel.status.update(
+                {'Perfect': False}),
+                               setattr(self.screen.data, 'PERFECT', False)),
+            ord('X'): lambda: (self.screen.statusPanel.status.update(
+                {'Perfect': False}),
+                               setattr(self.screen.data, 'PERFECT', False)),
+            ord('\n'): lambda: self.screen.generationMaze.screen_maze(4)
         }
         if key in status:
             status[key]()
-            self.screen.show_status()
+            self.screen.statusPanel.show_status()
             self.screen.status_win.refresh()
