@@ -27,4 +27,3 @@ class Maze:
     def solve_maze(self):
         path = Bfs(self)
         return path.solve()
-
