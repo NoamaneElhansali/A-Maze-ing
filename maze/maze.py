@@ -5,14 +5,16 @@ from algorithms.PrimAlgo import PrimAlgo
 
 
 class Maze:
-    def __init__(self, matrix, data):
+    def __init__(self, matrix, data, draw_grid, draw_solve):
         self.matrix = matrix
-        self.rows = data.WIDTH
-        self.cols = data.HEIGHT
+        self.rows = data.HEIGHT
+        self.cols = data.WIDTH
         self.entry = data.ENTRY
         self.exit = data.EXIT
         self.seed = random.Random(data.SEED)
         self.perfect = data.PERFECT
+        self.draw_grid = draw_grid
+        self.draw_solve = draw_solve
 
     def create_maze(self, algo):
         if algo == "DFS":

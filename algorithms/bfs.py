@@ -7,6 +7,7 @@ class Bfs:
     def __init__(self, maze):
         self.maze = maze
         self.cell = self.maze.matrix
+        self.locations = []
 
     def set_directions(self, cur: tuple, visited: set, parent: dict) -> dict:
         data = {
@@ -53,11 +54,12 @@ class Bfs:
             cur = parent[cur]
             if cur == self.maze.entry:
                 break
-
+        self.maze.draw_solve(path)
         path = self.make_path(path)
         return path
 
     def make_path(self, path: list[tuple]) -> str:
+
         way = ""
         x, y = path[0]
         for p in path:

@@ -1,4 +1,4 @@
-# from maze import Maze
+import time
 from core.enums import Wall
 
 
@@ -11,6 +11,7 @@ class PrimAlgo:
         self.grid = maze_p.matrix
         self.start = self.get_start()
         self.perfect = maze_p.perfect
+        self.draw_grid = maze_p.draw_grid
 
     def neighbors(self, x: int, y: int) -> list:
         n = []
@@ -65,6 +66,8 @@ class PrimAlgo:
         elif dy == -1:
             self.grid[current_x][current_y].remove_wall(Wall.RIGHT)
             self.grid[parent_x][parent_y].remove_wall(Wall.LEFT)
+        self.draw_grid(self.grid)
+        time.sleep(0.01)
 
     def prim_algo(self):
         self.gen_frontier()
@@ -80,8 +83,8 @@ class PrimAlgo:
             self.visited((x, y))
 
             for nx, ny, _, _ in self.neighbors(x, y):
-                if not self.is_visited(nx, ny) \
-                    and not self.is_in_pattern(nx, ny):
+                if not self.is_visited(nx, ny)\
+                     and not self.is_in_pattern(nx, ny):
                     self.frontier.append((nx, ny, x, y))
 
     def generate_maze(self):

@@ -4,7 +4,7 @@ from core.Cell import Cell
 class Matrix:
     """Manages the 2D grid of Cell objects for the maze."""
 
-    def __init__(self, rows, cols):
+    def __init__(self, cols, rows):
         self._matrix = []
         self.rows = rows
         self.cols = cols
@@ -16,6 +16,9 @@ class Matrix:
     def create_cell(self, x, y):
         """Factory method to create a new Cell at position (x, y)."""
         return Cell(x, y)
+    
+    def reset_matrix(self):
+        self._matrix = []
 
     def generate_rows(self, rows):
         """Initialize empty rows in the matrix."""

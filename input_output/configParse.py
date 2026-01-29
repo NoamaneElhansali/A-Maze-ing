@@ -3,8 +3,8 @@ from pydantic import BaseModel, model_validator, Field
 
 
 class CheckConfig(BaseModel):
-    WIDTH: int = Field(..., gt=10, lt=50)
-    HEIGHT: int = Field(..., gt=10, lt=50)
+    WIDTH: int = Field(..., gt=10, lt=350)
+    HEIGHT: int = Field(..., gt=10, lt=120)
     ENTRY: tuple[int, int]
     EXIT: tuple[int, int]
     OUTPUT_FILE: str
