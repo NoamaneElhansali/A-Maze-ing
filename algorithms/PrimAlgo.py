@@ -90,7 +90,7 @@ class PrimAlgo:
     def generate_maze(self):
         self.prim_algo()
         if not self.perfect:
-            self.loop_for_not_perfect(0.2)
+            self.loop_for_not_perfect(0.1)
 
     def loop_for_not_perfect(self, probability: float = 0.1):
         for x in range(0, self.width - 1):

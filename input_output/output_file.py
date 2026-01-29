@@ -1,8 +1,10 @@
 import os
 
+
 class maze_info:
-    def __init__(self, grid):
+    def __init__(self, grid: list, file_name):
         self.grid = grid
+        self.file_name = file_name
 
     def convert(self, num):
         hex = ""
@@ -18,19 +20,19 @@ class maze_info:
         return hex
 
     def print_to_file(self, hex, entry, exit, path):
-        if os.path.exists("maze.txt"):
-            with open("maze.txt", "w") as f:
+        if os.path.exists(self.file_name):
+            with open(self.file_name, "w"):
                 pass
 
         x, y = entry
         i, j = exit
 
-        with open("maze.txt", "a") as file:
+        with open(self.file_name, "a") as file:
             file.write(hex)
             file.write("\n")
-            file.write(str(x) +","+ str(y))
+            file.write(str(x) + "," + str(y))
             file.write("\n")
-            file.write(str(i) +","+ str(j))
+            file.write(str(i) + "," + str(j))
             file.write("\n")
             file.write(path)
 
@@ -42,4 +44,4 @@ class maze_info:
                 line += self.convert(col.get_walls())
             line += "\n"
             hex += line
-        return hex        
+        return hex

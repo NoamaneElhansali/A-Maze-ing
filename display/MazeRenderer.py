@@ -24,6 +24,13 @@ class MazeRenderer:
              1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0,
              1, 1, 1, 1],
         ]
+        self.colors = [
+            curses.color_pair(1),
+            curses.color_pair(6),
+            curses.color_pair(7),
+            curses.color_pair(9),
+        ]
+        self.index_color = 0
 
     def draw_solve(self, path=None, flags: int = 0):
         if path:
@@ -51,12 +58,12 @@ class MazeRenderer:
 
             if prev:
                 py, px = prev
-                wall_y = top_y + (y + py) + 1
+                wall_y = top_y + (y * 2 + py * 2) // 2 + 1
                 wall_x = top_x + ((x * 3 + px * 3) // 2) + 1
-
                 self.screen.maze_win.addstr(
                     wall_y,
-                    wall_x,
+                    wall_x if not y - py == 0 else wall_x + 1 if x - px != 1
+                    or (py, px) == self.screen.data.ENTRY else wall_x,
                     "██",
                     curses.color_pair(2)
                 )
@@ -89,14 +96,15 @@ class MazeRenderer:
 
                 self.screen.maze_win.addstr(
                     wall_y,
-                    wall_x,
+                    wall_x if not y - py == 0 else wall_x + 1 if x - px != 1
+                    or (py, px) == self.screen.data.ENTRY else wall_x,
                     "  ",
                     curses.color_pair(2)
                 )
 
             prev = (y, x)
             self.screen.maze_win.refresh()
-            time.sleep(0.08)
+            time.sleep(0.008)
 
     def show_pattern(self):
         h_maze, w_maze = self.screen.stdscr.getmaxyx()
@@ -111,17 +119,22 @@ class MazeRenderer:
                     self.screen.stdscr.addstr(i + top_x, j + top_y, "██",
                                               curses.color_pair(1))
 
+    def next_color(self):
+        self.index_color = (self.index_color + 1) % len(self.colors)
+        self.draw_grid(self.screen.grid)
+
     def draw_grid(self, grid):
         h, w = self.screen.maze_win.getmaxyx()
         top_y = (h - (2 * self.screen.data.HEIGHT)) // 2
         top_x = (w - (4 * self.screen.data.WIDTH)) // 2
         i = 0
+        color = self.colors[self.index_color]
         for pp, row in enumerate(self.screen.grid):
             j = 0
             for p, cell in enumerate(row):
                 if cell.has_wall(Wall.TOP):
                     self.screen.maze_win.addstr(top_y + i, j + top_x, "████",
-                                                curses.color_pair(1))
+                                                color)
                 else:
                     draw_left = (
                         p == 0
@@ -131,7 +144,7 @@ class MazeRenderer:
 
                     self.screen.maze_win.addstr(top_y + i, j + top_x, "█"
                                                 if draw_left else " ",
-                                                curses.color_pair(1))
+                                                color)
                     self.screen.maze_win.addstr(top_y + i, j + top_x + 1,
                                                 "   ")
                     draw_right = (
@@ -141,11 +154,11 @@ class MazeRenderer:
                             )
                     self.screen.maze_win.addstr(i + top_y, j + top_x + 3, "█"
                                                 if draw_right else " ",
-                                                curses.color_pair(1))
+                                                color)
 
                 if cell.has_wall(Wall.LEFT):
                     self.screen.maze_win.addstr(top_y + i + 1, j + top_x, "█",
-                                                curses.color_pair(1))
+                                                color)
                 else:
                     self.screen.maze_win.addstr(top_y + i + 1, j + top_x, " ")
 
@@ -157,14 +170,14 @@ class MazeRenderer:
 
                 if cell.has_wall(Wall.RIGHT):
                     self.screen.maze_win.addstr(top_y + i + 1, j + top_x + 3,
-                                                "█", curses.color_pair(1))
+                                                "█", color)
                 else:
                     self.screen.maze_win.addstr(top_y + i + 1, j + top_x + 3,
                                                 " ")
 
                 if cell.has_wall(Wall.BOTTOM):
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x,
-                                                "████", curses.color_pair(1))
+                                                "████", color)
                 else:
                     draw_left = (
                         p == 0
@@ -175,7 +188,7 @@ class MazeRenderer:
 
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x, "█"
                                                 if draw_left else " ",
-                                                curses.color_pair(1))
+                                                color)
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 1,
                                                 "   ")
                     draw_right = (
@@ -186,7 +199,7 @@ class MazeRenderer:
                             )
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 3,
                                                 "█" if draw_right else " ",
-                                                curses.color_pair(1))
+                                                color)
                 if (p, pp) == self.screen.data.ENTRY:
                     self.screen.maze_win.addstr(
                         i + top_y + 1, j + top_x + 1, "██",

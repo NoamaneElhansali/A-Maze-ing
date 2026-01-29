@@ -56,7 +56,9 @@ class Display:
             sys.exit(f"Error Size: {e}")
 
     def show_output(self, file):
-        h, w = self.outout_maze_win.getmaxyx()
+        self.outout_maze_win.clear()
+        self.outout_maze_win.box()
+        _, w = self.outout_maze_win.getmaxyx()
         self.outout_maze_win.addstr(0, w // 3, " OUTPUT-MAZE ")
         with open(file, "r") as f:
             i = 2

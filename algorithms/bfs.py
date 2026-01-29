@@ -1,4 +1,5 @@
 from core.enums import Wall
+# from maze.maze import Maze
 
 
 class Bfs:
@@ -8,7 +9,7 @@ class Bfs:
         self.cell = self.maze.matrix
         self.locations = []
 
-    def set_directions(self, cur, visited, parent):
+    def set_directions(self, cur: tuple, visited: set, parent: dict) -> dict:
         data = {
             "top": [(-1, 0), Wall.BOTTOM],
             "right": [(0, 1), Wall.LEFT],
@@ -56,8 +57,9 @@ class Bfs:
         self.maze.draw_solve(path)
         path = self.make_path(path)
         return path
-        
-    def make_path(self, path):
+
+    def make_path(self, path: list[tuple]) -> str:
+
         way = ""
         x, y = path[0]
         for p in path:
@@ -75,75 +77,3 @@ class Bfs:
                 way += "E"
                 y = j
         return way
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    #     """BFS-based maze solver (work in progress)."""
-    #     start = (0, 0)
-    #     end = (10, 10)
-    #     queue = []
-    #     queue.append(start)
-    #     visited = set()
-    #     visited.add(end)
-    #     parent = {}  # Track path for reconstruction
-        
-    #     while queue:
-    #         cur = queue.pop(0)
-    #         if cur == end:
-    #             break
-    #         for wall in self.next_dirctions(cur, parent, visited):
-    #             queue.append(wall)
-
-    # def next_dirctions(self, cur, parent, visited):
-    #     """Get valid adjacent cells for pathfinding."""
-    #     diractions = []
-    #     x, y = cur
-    #     if x - 1 >= 0:
-    #         if self.cell[x - 1][y].has_wall(Wall.TOP) and not self.cell[x - 1][y].location not in visited:
-    #             visited.add(self.cell[x - 1][y].location)
-    #             diractions.append(self.cell[x - 1][y].location)
-    #             parent[self.cell[x - 1][y].location] = cur
-
-    #     if x + 1 < self.maze.rows:
-    #         if self.cell[x + 1][y].has_wall(Wall.BOTTOM) and not self.cell[x + 1][y].location not in visited:
-    #             visited.add(self.cell[x + 1][y].location)
-    #             diractions.append(self.cell[x + 1][y].location)
-    #             parent[self.cell[x + 1][y].location] = cur
-
-    #     if y - 1 >= 0:
-    #         if self.cell[x][y - 1].has_wall(Wall.TOP) and not self.cell[x][y - 1].location not in visited:
-    #             visited.add(self.cell[x][y - 1].location)
-    #             diractions.append(self.cell[x][y - 1].location)
-    #             parent[self.cell[x][y - 1].location] = cur
-
-    #     if y + 1 < self.maze.cols:
-    #         if self.cell[x][y + 1].has_wall(Wall.TOP) and not self.cell[x][y + 1].location not in visited:
-    #             visited.add(self.cell[x][y + 1].location)
-    #             diractions.append(self.cell[x][y + 1].location)
-    #             parent[self.cell[x][y + 1].location] = cur
-        
-    #     return diractions
-

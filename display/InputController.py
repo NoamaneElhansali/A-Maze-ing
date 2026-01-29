@@ -36,6 +36,8 @@ class InputController:
                                        curses.A_BOLD)
         self.screen.control_win.addstr(h // 4 + 2, w_chunks * 4, "[O] Yes")
         self.screen.control_win.addstr(h // 4 + 3, w_chunks * 4, "[X] NO")
+        self.screen.control_win.addstr(h // 4, w_chunks * 5, "[C] Change color",
+                                       curses.A_BOLD)
 
     def screen_control(self):
         self.screen.control_win.box()
@@ -49,6 +51,8 @@ class InputController:
                                                                      'PRIM'}),
             ord('q'): lambda: sys.exit("[Finished] successfully"),
             ord('Q'): lambda: sys.exit("[Finished] successfully"),
+            ord('c'): lambda: self.screen.mazeRenderer.next_color(),
+            ord('C'): lambda: self.screen.mazeRenderer.next_color(),
             ord('g'): lambda: (self.screen.statusPanel.status.update(
                 {'Action': 'GENERATE'}),
                                self.screen.generationMaze.screen_maze(2)),

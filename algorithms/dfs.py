@@ -1,5 +1,6 @@
 import time
 from core.enums import Wall
+# from maze.maze import Maze
 
 
 class Dfs:
@@ -7,10 +8,11 @@ class Dfs:
         self.maze = maze
         self.cell = self.maze.matrix
 
-    def checker(self, x, y):
+    def checker(self, x: int, y: int) -> bool:
         return x >= 0 <= y and x < self.maze.rows and y < self.maze.cols
 
-    def valid_diraction(self, neighbors, x, y, perfect):
+    def valid_diraction(
+            self, neighbors: dict, x: int, y: int, perfect: str) -> None:
         directions = {
             "top": (-1, 0),
             "right": (0, 1),
@@ -26,7 +28,7 @@ class Dfs:
             if perfect:
                 add_dir = condition and not self.cell[dx][dy].visited
             else:
-                if self.maze.seed.random() < 0.1:
+                if self.maze.seed.random() < 0.07:
                     add_dir = condition and not self.cell[dx][dy].in_pattern
                 else:
                     add_dir = condition and not self.cell[dx][dy].visited
@@ -34,7 +36,7 @@ class Dfs:
             if add_dir:
                 neighbors[direction] = 1
 
-    def generate(self, x=0, y=0):
+    def generate(self, x=0, y=0) -> None:
         if x < 0 or x >= self.maze.rows or y < 0 or y >= self.maze.cols:
             return
 
@@ -60,7 +62,8 @@ class Dfs:
         for direction in directions:
             self.update_walls(direction, x, y, self.maze.perfect)
 
-    def update_walls(self, direction, x, y, perfect):
+    def update_walls(
+            self, direction: str, x: int, y: int, perfect: str) -> None:
         directions = {
             "top": [(-1, 0), Wall.TOP, Wall.BOTTOM],
             "right": [(0, 1), Wall.RIGHT, Wall.LEFT],
@@ -74,7 +77,7 @@ class Dfs:
             if perfect:
                 res = way == direction and not self.cell[dx][dy].visited
             else:
-                if self.maze.seed.random() < 0.1:
+                if self.maze.seed.random() < 0.07:
                     res = way == direction and not self.cell[dx][dy].in_pattern
                 else:
                     res = way == direction and not self.cell[dx][dy].visited
