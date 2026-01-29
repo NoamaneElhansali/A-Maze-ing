@@ -1,10 +1,10 @@
-from Cell import Cell
+from core.Cell import Cell
 
 
 class Matrix:
     """Manages the 2D grid of Cell objects for the maze."""
 
-    def __init__(self, rows, cols):
+    def __init__(self, cols, rows):
         self._matrix = []
         self.rows = rows
         self.cols = cols

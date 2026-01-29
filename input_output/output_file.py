@@ -18,14 +18,14 @@ class maze_info:
         return hex
 
     def print_to_file(self, hex, entry, exit, path):
-        if os.path.exists("output_maze.txt"):
-            with open("output_maze.txt", "w") as f:
+        if os.path.exists("maze.txt"):
+            with open("maze.txt", "w") as f:
                 pass
 
         x, y = entry
         i, j = exit
 
-        with open("output_maze.txt", "a") as file:
+        with open("maze.txt", "a") as file:
             file.write(hex)
             file.write("\n")
             file.write(str(x) +","+ str(y))

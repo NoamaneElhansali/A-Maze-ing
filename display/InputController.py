@@ -1,0 +1,83 @@
+import sys
+import curses
+
+
+class InputController:
+    def __init__(self, screen):
+        self.screen = screen
+
+    def show_control(self):
+        h, w = self.screen.control_win.getmaxyx()
+        self.screen.control_win.addstr(0, w // 2 - 5, " CONTROLS ")
+        w_chunks = w // 6
+        self.screen.control_win.addstr(h // 4, w_chunks, "Algorithm:",
+                                       curses.A_BOLD)
+        self.screen.control_win.addstr(h // 4 + 2, w_chunks, "[1] DFS")
+        self.screen.control_win.addstr(h // 4 + 3, w_chunks, "[2] Prim's")
+
+        self.screen.control_win.addstr(h // 4, w_chunks * 2, "Actions:",
+                                       curses.A_BOLD)
+        self.screen.control_win.addstr(h // 4 + 2, w_chunks * 2,
+                                       "[G] Generate")
+        self.screen.control_win.addstr(h // 4 + 3, w_chunks * 2, "[S] Solve")
+        self.screen.control_win.addstr(h // 4 + 4, w_chunks * 2,
+                                       "[R] Reset Grid")
+        self.screen.control_win.addstr(h // 4 + 5, w_chunks * 2, "[Q] Quit")
+        self.screen.control_win.addstr(h // 4 + 5, w_chunks * 2, "[↵] Show")
+
+        self.screen.control_win.addstr(h // 4, w_chunks * 3, "Solving:",
+                                       curses.A_BOLD)
+        self.screen.control_win.addstr(h // 4 + 2, w_chunks * 3, "[Y] Yes")
+        self.screen.control_win.addstr(h // 4 + 3, w_chunks * 3, "[N] NO")
+        self.screen.control_win.addstr(h // 4 + 4, w_chunks * 3,
+                                       "[D] Reset Solve")
+
+        self.screen.control_win.addstr(h // 4, w_chunks * 4, "Perfect:",
+                                       curses.A_BOLD)
+        self.screen.control_win.addstr(h // 4 + 2, w_chunks * 4, "[O] Yes")
+        self.screen.control_win.addstr(h // 4 + 3, w_chunks * 4, "[X] NO")
+
+    def screen_control(self):
+        self.screen.control_win.box()
+        self.show_control()
+
+    def controle(self, key):
+        status = {
+            ord('1'): lambda: self.screen.status.update({'Algo': 'DFS'}),
+            ord('2'): lambda: self.screen.status.update({'Algo': 'PRIM'}),
+            ord('q'): lambda: sys.exit("[Finished] successfully"),
+            ord('Q'): lambda: sys.exit("[Finished] successfully"),
+            ord('g'): lambda: (self.screen.status.update({'Action': 'GENERATE'}),
+                               self.screen.screen_maze(2)),
+            ord('G'): lambda: (self.screen.status.update({'Action': 'GENERATE'}),
+                               self.screen.screen_maze(2)),
+            ord('s'): lambda: (self.screen.screen_maze(3),
+                               self.screen.status.update({'Action': 'SOLVING'})),
+            ord('S'): lambda: (self.screen.screen_maze(3),
+                               self.screen.status.update({'Action': 'SOLVING'})),
+            ord('r'): lambda: (self.screen.generate_new_grid(),
+                               self.screen.screen_maze(4),
+                               self.screen.status.update({'Action': 'RESET'})),
+            ord('R'): lambda: (self.screen.generate_new_grid(),
+                               self.screen.screen_maze(4),
+                               self.screen.status.update({'Action': 'RESET'})),
+            ord('d'): lambda: self.screen.mazeRenderer.reset_solve(),
+            ord('D'): lambda: self.screen.mazeRenderer.reset_solve(),
+            ord('y'): lambda: self.screen.status.update({'Solving': True}),
+            ord('Y'): lambda: self.screen.status.update({'Solving': True}),
+            ord('n'): lambda: self.screen.status.update({'Solving': False}),
+            ord('N'): lambda: self.screen.status.update({'Solving': False}),
+            ord('o'): lambda: (self.screen.status.update({'Perfect': True}),
+                               setattr(self.data, 'PERFECT', True)),
+            ord('O'): lambda: (self.screen.status.update({'Perfect': True}),
+                               setattr(self.data, 'PERFECT', True)),
+            ord('x'): lambda: (self.screen.status.update({'Perfect': False}),
+                               setattr(self.data, 'PERFECT', False)),
+            ord('X'): lambda: (self.screen.status.update({'Perfect': False}),
+                               setattr(self.data, 'PERFECT', False)),
+            ord('\n'): lambda: self.screen.screen_maze(4)
+        }
+        if key in status:
+            status[key]()
+            self.screen.show_status()
+            self.screen.status_win.refresh()

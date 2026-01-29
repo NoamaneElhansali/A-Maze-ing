@@ -1,4 +1,4 @@
-from enums import Wall
+from core.enums import Wall
 
 
 class Bfs:
@@ -6,6 +6,7 @@ class Bfs:
     def __init__(self, maze):
         self.maze = maze
         self.cell = self.maze.matrix
+        self.locations = []
 
     def set_directions(self, cur, visited, parent):
         data = {
@@ -22,7 +23,7 @@ class Bfs:
             dx = x + direction[0]
             dy = y + direction[1]
 
-            if (0 <= dx > self.maze.rows and 0 <= dy < self.maze.cols):
+            if (0 <= dx < self.maze.rows and 0 <= dy < self.maze.cols):
                 if (not self.cell[dx][dy].has_wall(wall) and
                         self.cell[dx][dy].location not in visited):
                     directions.append(self.cell[dx][dy].location)
@@ -52,10 +53,10 @@ class Bfs:
             cur = parent[cur]
             if cur == self.maze.entry:
                 break
-
+        self.maze.draw_solve(path)
         path = self.make_path(path)
         return path
-
+        
     def make_path(self, path):
         way = ""
         x, y = path[0]
