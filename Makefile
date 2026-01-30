@@ -5,7 +5,7 @@ run:
 	python main.py config.txt
 
 clean:
-	rm -rf __pycache__ */__pycache__
+	rm -rf */__pycache__ */*/__pycache__ .mypy_cache
 
 lint:
 	flake8 .
