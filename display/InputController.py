@@ -1,5 +1,6 @@
 import sys
 import curses
+from maze.Flags import Flags
 
 
 class InputController:
@@ -36,7 +37,8 @@ class InputController:
                                        curses.A_BOLD)
         self.screen.control_win.addstr(h // 4 + 2, w_chunks * 4, "[O] Yes")
         self.screen.control_win.addstr(h // 4 + 3, w_chunks * 4, "[X] NO")
-        self.screen.control_win.addstr(h // 4, w_chunks * 5, "[C] Change color",
+        self.screen.control_win.addstr(h // 4, w_chunks * 5,
+                                       "[C] Change color",
                                        curses.A_BOLD)
 
     def screen_control(self):
@@ -55,23 +57,27 @@ class InputController:
             ord('C'): lambda: self.screen.mazeRenderer.next_color(),
             ord('g'): lambda: (self.screen.statusPanel.status.update(
                 {'Action': 'GENERATE'}),
-                               self.screen.generationMaze.screen_maze(2)),
+                self.screen.generationMaze.screen_maze(Flags.GENERATE_MAZE)),
             ord('G'): lambda: (self.screen.statusPanel.status.update(
                 {'Action': 'GENERATE'}),
-                               self.screen.generationMaze.screen_maze(2)),
-            ord('s'): lambda: (self.screen.generationMaze.screen_maze(3),
-                               self.screen.statusPanel.status.update(
-                                   {'Action': 'SOLVING'})),
-            ord('S'): lambda: (self.screen.generationMaze.screen_maze(3),
-                               self.screen.statusPanel.status.update(
-                                   {'Action': 'SOLVING'})),
-            ord('r'): lambda: (self.screen.generate_new_grid(),
-                               self.screen.generationMaze.screen_maze(4),
-                               self.screen.statusPanel.status.update(
+                self.screen.generationMaze.screen_maze(Flags.GENERATE_MAZE)),
+            ord('s'): lambda: (
+                self.screen.generationMaze.screen_maze(Flags.DRAW_SOLVE),
+                self.screen.statusPanel.status.update(
+                    {'Action': 'SOLVING'})),
+            ord('S'): lambda: (
+                self.screen.generationMaze.screen_maze(Flags.DRAW_SOLVE),
+                self.screen.statusPanel.status.update(
+                    {'Action': 'SOLVING'})),
+            ord('r'): lambda: (
+                self.screen.generate_new_grid(),
+                self.screen.generationMaze.screen_maze(Flags.RESET_MAZE),
+                self.screen.statusPanel.status.update(
                                    {'Action': 'RESET'})),
-            ord('R'): lambda: (self.screen.generate_new_grid(),
-                               self.screen.generationMaze.screen_maze(4),
-                               self.screen.statusPanel.status.update(
+            ord('R'): lambda: (
+                self.screen.generate_new_grid(),
+                self.screen.generationMaze.screen_maze(Flags.RESET_MAZE),
+                self.screen.statusPanel.status.update(
                                    {'Action': 'RESET'})),
             ord('d'): lambda: self.screen.mazeRenderer.reset_solve(),
             ord('D'): lambda: self.screen.mazeRenderer.reset_solve(),
@@ -95,7 +101,8 @@ class InputController:
             ord('X'): lambda: (self.screen.statusPanel.status.update(
                 {'Perfect': False}),
                                setattr(self.screen.data, 'PERFECT', False)),
-            ord('\n'): lambda: self.screen.generationMaze.screen_maze(4)
+            ord('\n'): lambda:
+            self.screen.generationMaze.screen_maze(Flags.RESET_MAZE)
         }
         if key in status:
             status[key]()

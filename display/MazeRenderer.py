@@ -121,6 +121,7 @@ class MazeRenderer:
 
     def next_color(self):
         self.index_color = (self.index_color + 1) % len(self.colors)
+        self.reset_solve()
         self.draw_grid(self.screen.grid)
 
     def draw_grid(self, grid):
