@@ -144,7 +144,7 @@ maze_project/
 ## ⚙️ Installation
 
 ### Prerequisites
-- Python 3.8+
+- Python 3.10+
 - Unix/Linux terminal (curses-compatible)
 
 ### Setup
