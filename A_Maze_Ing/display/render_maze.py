@@ -56,7 +56,7 @@ class Display:
                 h_screen_control, w_screen_status, h_screen_maze,
                 w_screen_control)
         except Exception as e:
-            sys.exit(f"Error Size: {e}")
+            sys.exit(f"Error: {e}")
 
     def show_output(self, file: str) -> None:
         self.outout_maze_win.clear()

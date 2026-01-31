@@ -36,4 +36,5 @@ class GenerationMaze:
         if flags == Flags.RESET_MAZE:
             self.screen.generate_new_grid()
             self.screen.mazeRenderer.draw_grid(self.screen.grid)
+            self.screen.mazeRenderer.path = []
         self.screen.maze_win.refresh()
