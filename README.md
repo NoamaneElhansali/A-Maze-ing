@@ -213,8 +213,7 @@ make lint-strict   # Run strict type checking
 ### Interactive Controls
 
 During execution:
-- **Arrow Keys**: Navigate the maze
-- **ESC/Q**: Quit application
+- **Q**: Quit application
 - **Window Resize**: Automatically handled
 - **CTRL+C**: Force quit
 
