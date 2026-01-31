@@ -63,7 +63,7 @@ class Display:
         self.outout_maze_win.box()
         _, w = self.outout_maze_win.getmaxyx()
         self.outout_maze_win.addstr(0, w // 3, " OUTPUT-MAZE ")
-        with open(file, "r") as f:
+        with open(file, "a+") as f:
             i = 2
             step = w - 6
             for x in f.readlines():
