@@ -144,7 +144,7 @@ maze_project/
 ## ⚙️ Installation
 
 ### Prerequisites
-- Python 3.8+
+- Python 3.10+
 - Unix/Linux terminal (curses-compatible)
 
 ### Setup
@@ -213,8 +213,7 @@ make lint-strict   # Run strict type checking
 ### Interactive Controls
 
 During execution:
-- **Arrow Keys**: Navigate the maze
-- **ESC/Q**: Quit application
+- **Q**: Quit application
 - **Window Resize**: Automatically handled
 - **CTRL+C**: Force quit
 
