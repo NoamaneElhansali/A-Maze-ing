@@ -203,7 +203,7 @@ class MazeRenderer:
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 3,
                                                 "█" if draw_right else " ",
                                                 color)
-                if (p, pp) == self.screen.data.ENTRY:
+                if (pp, p) == self.screen.data.ENTRY:
                     self.screen.maze_win.addstr(
                         i + top_y + 1, j + top_x + 1, "██",
                         curses.color_pair(3) | curses.A_DIM

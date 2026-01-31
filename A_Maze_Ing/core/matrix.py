@@ -1,14 +1,17 @@
 from A_Maze_Ing.core.Cell import Cell
 from typing import Any
+from A_Maze_Ing.input_output.configParse import CheckConfig
+import sys
 
 
 class Matrix:
     """Manages the 2D grid of Cell objects for the maze."""
 
-    def __init__(self, cols: int, rows: int) -> None:
+    def __init__(self, cols: int, rows: int, data: CheckConfig) -> None:
         self._matrix: list[list[Cell]] = []
         self.rows = rows
         self.cols = cols
+        self.data = data
 
     def add_cell(self, cell: Cell, x: int) -> None:
         """Append a cell to row x."""
@@ -35,12 +38,20 @@ class Matrix:
                 cell = self.create_cell(i, j)
                 self.add_cell(cell, i)
         self.add_pattern()
+        self.check_entry_exit()
         return self._matrix
 
     def fix_walls(self, x: int, y: int) -> None:
         self._matrix[x][y].in_pattern = True
         self._matrix[x][y].visited = True
         self._matrix[x][y].paint = True
+
+    def check_entry_exit(self) -> None:
+        for y, row in enumerate(self._matrix):
+            for x, col in enumerate(row):
+                if col.in_pattern and ((y, x) == self.data.ENTRY
+                                       or (y, x) == self.data.EXIT):
+                    sys.exit("Entry/Exit cannot be inside the pattern.")
 
     def add_pattern(self) -> None:
         row = (self.rows // 2)

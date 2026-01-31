@@ -49,7 +49,7 @@ class MazeManager:
             curses.init_pair(6, curses.COLOR_CYAN, -1)
             curses.init_pair(7, curses.COLOR_MAGENTA, -1)
             curses.init_pair(9, curses.COLOR_WHITE, -1)
-            matrix = Matrix(self.data.WIDTH, self.data.HEIGHT)
+            matrix = Matrix(self.data.WIDTH, self.data.HEIGHT, self.data)
 
             try:
                 display = Display(matrix, self.data, stdscr)
