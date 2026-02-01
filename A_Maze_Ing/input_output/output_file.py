@@ -37,7 +37,8 @@ class maze_info:
             file.write("\n")
             file.write(str(i) + "," + str(j))
             file.write("\n")
-            file.write(path)
+            if path:
+                file.write(path)
 
     def to_hex(self) -> str:
         hex = ""

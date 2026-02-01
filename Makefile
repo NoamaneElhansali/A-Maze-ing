@@ -1,8 +1,11 @@
-install:
-	pip install -r requirements.txt
+POETRY = poetry
+PYTHON = python
 
-run:
-	python main.py config.txt
+run: install
+	${POETRY} run ${PYTHON} main.py config.txt
+
+install:
+	pip install poetry
 
 clean:
 	rm -rf */__pycache__ */*/__pycache__ .mypy_cache
