@@ -28,9 +28,11 @@ class PrimAlgo:
         return n
 
     def get_start(self) -> tuple[Any, Any]:
-        start_x = self.seed.randint(0, self.width - 1)
-        start_y = self.seed.randint(0, self.height - 1)
-        return (start_x, start_y)
+        while True:
+            start_x = self.seed.randint(0, self.width - 1)
+            start_y = self.seed.randint(0, self.height - 1)
+            if not self.grid[start_x][start_y].in_pattern:
+                return (start_x, start_y)
 
     def visited(self, cell: tuple[int, int]) -> None:
         i, j = cell
