@@ -19,7 +19,7 @@ class maze_info:
         hex = hex[::-1]
         return hex
 
-    def print_to_file(self, hex, entry, exit, path):
+    def print_to_file(self, hex, entry, exit, path=None):
         if os.path.exists(self.file_name):
             with open(self.file_name, "w"):
                 pass
@@ -34,7 +34,8 @@ class maze_info:
             file.write("\n")
             file.write(str(i) + "," + str(j))
             file.write("\n")
-            file.write(path)
+            if path:
+                file.write(path)
 
     def to_hex(self):
         hex = ""
