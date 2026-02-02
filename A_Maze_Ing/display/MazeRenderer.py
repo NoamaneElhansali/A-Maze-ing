@@ -26,10 +26,10 @@ class MazeRenderer:
              1, 1, 1, 1],
         ]
         self.colors = [
+            curses.color_pair(9),
             curses.color_pair(1),
             curses.color_pair(6),
             curses.color_pair(7),
-            curses.color_pair(9),
         ]
         self.index_color = 0
 

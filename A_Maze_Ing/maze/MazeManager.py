@@ -12,11 +12,9 @@ class MazeManager:
     def __init__(self) -> None:
         self.data: Any = []
 
-    def check_args(self) -> None:
+    def parse(self) -> None:
         if len(sys.argv) != 2:
             sys.exit("Error : wrong number of args")
-
-    def parse(self) -> None:
         try:
             config = ConfigParse(sys.argv[1])
             self.data = config.get_data()
