@@ -1,15 +1,19 @@
-install:
-	pip install -r requirements.txt
+POETRY = poetry
+PYTHON = python
 
-run:
-	python main.py config.txt
+run: install
+	${POETRY} run ${PYTHON} main.py config.txt
+
+install:
+	pip install poetry
+	${POETRY} install
 
 clean:
 	rm -rf */__pycache__ */*/__pycache__ .mypy_cache
 
 lint:
-	flake8 .
-	mypy . \
+	${POETRY} flake8 .
+	${POETRY} mypy . \
 		--warn-return-any \
 		--warn-unused-ignores \
 		--ignore-missing-imports \
@@ -17,5 +21,5 @@ lint:
 		--check-untyped-defs
 
 lint-strict:
-	flake8 .
-	mypy . --strict
+	${POETRY} flake8 .
+	${POETRY} mypy . --strict

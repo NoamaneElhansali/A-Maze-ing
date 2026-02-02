@@ -51,7 +51,7 @@ class InputController:
         self.screen.statusPanel.status['Algo'] = algo
 
     def quit_app(self) -> None:
-        sys.exit("[Finished] successfully")
+        sys.exit(0)
 
     def generate_maze(self) -> None:
         self.screen.statusPanel.status['Action'] = 'GENERATE'

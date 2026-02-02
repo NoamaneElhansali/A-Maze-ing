@@ -64,8 +64,8 @@ class Display:
         self.outout_maze_win.box()
         _, w = self.outout_maze_win.getmaxyx()
         self.outout_maze_win.addstr(0, w // 3, " OUTPUT-MAZE ")
-        if os.path.exists(self.file_name):
-            with open(self.file_name, "w"):
+        if not os.path.exists(file):
+            with open(file, "w"):
                 pass
         with open(file, "r") as f:
             i = 2

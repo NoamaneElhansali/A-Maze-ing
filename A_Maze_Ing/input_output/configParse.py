@@ -15,7 +15,8 @@ class CheckConfig(BaseModel):
 
     def enter_exit(self, x: int, y: int, i: int, j: int) -> None:
         if not (0 <= x < self.HEIGHT and 0 <= i < self.HEIGHT
-                and 0 <= y < self.WIDTH and 0 <= j < self.WIDTH):
+                and 0 <= y < self.WIDTH and 0 <= j < self.WIDTH
+                and self.ENTRY != self.EXIT):
             raise ValueError("Error : wrong entry or exit value")
 
     @staticmethod

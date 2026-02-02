@@ -6,7 +6,6 @@ import sys
 
 class Matrix:
     """Manages the 2D grid of Cell objects for the maze."""
-
     def __init__(self, cols: int, rows: int, data: CheckConfig) -> None:
         self._matrix: list[list[Cell]] = []
         self.rows = rows
