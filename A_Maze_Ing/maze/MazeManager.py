@@ -65,5 +65,5 @@ class MazeManager:
             except Exception as e:
                 sys.exit(f"Error Ecran : {e}")
             except KeyboardInterrupt:
-                sys.exit("you pressed CTRL + C")
+                sys.exit(0)
         curses.wrapper(main)
