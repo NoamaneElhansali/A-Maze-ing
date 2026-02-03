@@ -6,6 +6,7 @@ run: install
 
 install:
 	pip install poetry
+	poetry init
 
 clean:
 	rm -rf */__pycache__ */*/__pycache__ .mypy_cache
