@@ -7,6 +7,7 @@ import sys
 from A_Maze_Ing.input_output.configParse import CheckConfig
 from typing import Any
 from A_Maze_Ing.core.matrix import Matrix
+import os
 
 
 class Display:
@@ -63,7 +64,10 @@ class Display:
         self.outout_maze_win.box()
         _, w = self.outout_maze_win.getmaxyx()
         self.outout_maze_win.addstr(0, w // 3, " OUTPUT-MAZE ")
-        with open(file, "a+") as f:
+        if not os.path.exists(file):
+            with open(file, "w"):
+                pass
+        with open(file, "r") as f:
             i = 2
             step = w - 6
             for x in f.readlines():

@@ -26,15 +26,14 @@ class MazeRenderer:
              1, 1, 1, 1],
         ]
         self.colors = [
+            curses.color_pair(9),
             curses.color_pair(1),
             curses.color_pair(6),
             curses.color_pair(7),
-            curses.color_pair(9),
         ]
         self.index_color = 0
 
-    def draw_solve(self, path: list[tuple[int, int]] = [],
-                   flags: int = 0) -> None:
+    def draw_solve(self, path: list[tuple[int, int]], flags: int = 0) -> None:
         if path:
             self.path = path
 
@@ -143,6 +142,7 @@ class MazeRenderer:
                         p == 0
                         or cell.has_wall(Wall.LEFT)
                         or (pp > 0 and grid[pp - 1][p].has_wall(Wall.LEFT))
+                        or (p > 0 and grid[pp][p - 1].has_wall(Wall.TOP))
                         )
 
                     self.screen.maze_win.addstr(top_y + i, j + top_x, "█"
@@ -154,6 +154,7 @@ class MazeRenderer:
                         p == len(row) - 1
                         or cell.has_wall(Wall.RIGHT)
                         or (pp > 0 and grid[pp - 1][p].has_wall(Wall.RIGHT))
+                        or (p > 0 and grid[pp][p + 1].has_wall(Wall.TOP))
                             )
                     self.screen.maze_win.addstr(i + top_y, j + top_x + 3, "█"
                                                 if draw_right else " ",
@@ -187,6 +188,7 @@ class MazeRenderer:
                         or cell.has_wall(Wall.LEFT)
                         or (pp < len(grid) - 1
                             and grid[pp + 1][p].has_wall(Wall.LEFT))
+                        or (p > 0 and grid[pp][p - 1].has_wall(Wall.TOP))
                         )
 
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x, "█"
@@ -199,6 +201,7 @@ class MazeRenderer:
                         or cell.has_wall(Wall.RIGHT)
                         or (pp < len(grid) - 1
                             and grid[pp + 1][p].has_wall(Wall.RIGHT))
+                        or (pp > 0 and grid[pp][p + 1].has_wall(Wall.TOP))
                             )
                     self.screen.maze_win.addstr(top_y + i + 2, j + top_x + 3,
                                                 "█" if draw_right else " ",

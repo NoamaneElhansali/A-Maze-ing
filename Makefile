@@ -2,18 +2,18 @@ POETRY = poetry
 PYTHON = python
 
 run: install
-	${POETRY} run ${PYTHON} main.py config.txt
+	${POETRY} run ${PYTHON} a_maze_ing.py config.txt
 
 install:
 	pip install poetry
-	poetry init
+	${POETRY} install
 
 clean:
 	rm -rf */__pycache__ */*/__pycache__ .mypy_cache
 
 lint:
-	flake8 .
-	mypy . \
+	${POETRY} run flake8 .
+	${POETRY} run mypy . \
 		--warn-return-any \
 		--warn-unused-ignores \
 		--ignore-missing-imports \
@@ -21,5 +21,5 @@ lint:
 		--check-untyped-defs
 
 lint-strict:
-	flake8 .
-	mypy . --strict
+	${POETRY} run flake8 .
+	${POETRY} run mypy . --strict

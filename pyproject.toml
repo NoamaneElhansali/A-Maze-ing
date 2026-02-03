@@ -1,5 +1,5 @@
 [project]
-name = "tst-maze"
+name = "maze_project"
 version = "0.1.0"
 description = ""
 authors = [
@@ -9,10 +9,12 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "flake8 (>=7.3.0,<8.0.0)",
-    "mypy (>=1.19.1,<2.0.0)",
-    "pydantic (>=2.12.5,<3.0.0)"
+    "pydantic (>=2.12.5,<3.0.0)",
+    "mypy (>=1.19.1,<2.0.0)"
 ]
 
+[tool.poetry]
+package-mode = false
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
