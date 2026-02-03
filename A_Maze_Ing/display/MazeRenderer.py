@@ -33,8 +33,7 @@ class MazeRenderer:
         ]
         self.index_color = 0
 
-    def draw_solve(self, path: list[tuple[int, int]] = [],
-                   flags: int = 0) -> None:
+    def draw_solve(self, path: list[tuple[int, int]], flags: int = 0) -> None:
         if path:
             self.path = path
 
