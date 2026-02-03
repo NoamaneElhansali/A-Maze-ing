@@ -14,8 +14,10 @@ class CheckConfig(BaseModel):
     SEED: Optional[int] = None
 
     def enter_exit(self, x: int, y: int, i: int, j: int) -> None:
-        if not (0 <= x < self.HEIGHT and 0 <= i < self.HEIGHT
-                and 0 <= y < self.WIDTH and 0 <= j < self.WIDTH
+        if not ((0 == x or x == self.HEIGHT - 1
+                or 0 == y or y == self.WIDTH - 1)
+                and (0 == i or i == self.HEIGHT - 1
+                or 0 == j or j == self.WIDTH - 1)
                 and self.ENTRY != self.EXIT):
             raise ValueError("Error : wrong entry or exit value")
 
