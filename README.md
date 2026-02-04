@@ -1,360 +1,405 @@
-# A_Maze_Ing - Maze Generation & Solving Project
+*This project has been created as part of the 42 curriculum by maouinat, nelhansa.*
 
-**Authors:** nelhansa, maouinat  
-**School:** 42  
-**Project Type:** Maze Generation and Solving Application
+# A-Maze-Ing
 
----
+## Description
 
-## 📋 Table of Contents
+A-Maze-Ing is a maze generation and solving application built in Python. The project creates mazes using configurable algorithms and solves them to find the shortest path, all with real-time terminal visualization.
 
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Algorithms](#algorithms)
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Development](#development)
+### Goal
 
----
+Build a complete maze system that:
+- Generates perfect or imperfect mazes
+- Solves mazes using pathfinding algorithms
+- Displays the process with animated visualization
+- Exports results to a portable format
 
-## 🎯 Project Overview
+### Overview
 
-**A_Maze_Ing** is a Python-based maze generation and solving application developed for the 42 School curriculum. The project combines two core functionalities:
-
-1. **Maze Generation** - Creating complex mazes using sophisticated algorithms
-2. **Maze Solving** - Finding optimal paths through generated mazes
-
-The application features an interactive terminal-based GUI using `curses` library, allowing users to visualize maze generation in real-time and observe solving algorithms in action.
+The application uses the curses library for terminal graphics, allowing users to watch mazes being generated cell by cell and see the solution path animated. Two generation algorithms are available (DFS and Prim's), and BFS is used for solving.
 
 ---
 
-## ✨ Features
+## Instructions
 
-- **Multiple Generation Algorithms**
-  - Depth-First Search (DFS)
-  - Prim's Algorithm
-  
-- **Multiple Solving Algorithms**
-  - Breadth-First Search (BFS)
-  
-- **Interactive Terminal UI**
-  - Real-time maze visualization with color-coded output
-  - Responsive design with resizable windows
-  - Live pattern display during generation
-  
-- **Configurable Parameters**
-  - Custom maze dimensions (width, height)
-  - Adjustable entry and exit points
-  - Perfect vs. Imperfect maze generation
-  - Seed support for reproducible mazes
-  
-- **Output Generation**
-  - Maze export to text files
-  - Solution path visualization
+### Requirements
 
----
+- Python >= 3.13
+- Unix/Linux terminal (curses support)
+- Poetry (installed automatically)
 
-## 📁 Project Structure
-
-```
-maze_project/
-├── mazegen/                       # Main package
-│   ├── __init__.py
-│   ├── algorithms/                # Maze generation & solving algorithms
-│   │   ├── __init__.py
-│   │   ├── bfs.py                 # Breadth-First Search solver
-│   │   ├── dfs.py                 # Depth-First Search generator
-│   │   └── PrimAlgo.py            # Prim's algorithm generator
-│   ├── core/                       # Core data structures
-│   │   ├── __init__.py
-│   │   ├── Cell.py                # Individual cell representation
-│   │   ├── enums.py               # Wall enumerations (TOP, RIGHT, BOTTOM, LEFT)
-│   │   └── matrix.py              # 2D grid management & maze matrix
-│   ├── display/                    # UI and visualization
-│   │   ├── __init__.py
-│   │   ├── GenerationMaze.py      # Maze generation display handler
-│   │   ├── InputController.py     # User input/keyboard control
-│   │   ├── MazeRenderer.py        # Maze rendering engine
-│   │   ├── render_maze.py         # Main display class
-│   │   ├── SolveRenderer.py       # Maze solution visualization
-│   │   └── StatusPanel.py         # Status/info panel display
-│   ├── input_output/              # Configuration & file I/O
-│   │   ├── __init__.py
-│   │   ├── configParse.py         # Configuration parser with validation
-│   │   └── output_file.py         # Output file handler
-│   └── maze/                      # Maze management
-│       ├── __init__.py
-│       ├── Flags.py               # Display flag constants
-│       ├── maze.py                # Main maze class
-│       └── MazeManager.py         # Maze lifecycle manager
-│
-├── main.py                         # Application entry point
-├── config.txt                      # Default configuration
-├── requirements.txt                # Python dependencies
-├── Makefile                        # Build and development tasks
-├── maze.txt                        # Generated maze output
-└── README.md                       # Project description
-```
-
----
-
-## 📦 Core Components
-
-### **algorithms/**
-- **dfs.py** - Depth-First Search maze generation with optional pattern injection
-- **bfs.py** - Breadth-First Search maze solving with path reconstruction
-- **PrimAlgo.py** - Prim's algorithm for alternative maze generation
-
-### **core/**
-- **Cell.py** - Represents individual maze cells with wall bitmask (0-15)
-  - Methods: `remove_wall()`, `add_wall()`, `has_wall()`, `seen()`
-- **matrix.py** - 2D grid management
-  - Methods: `generate_grid()`, `add_pattern()`, `check_entry_exit()`
-- **enums.py** - Wall direction constants using bit flags
-
-### **display/**
-- **render_maze.py** - Main Display class managing windows and rendering
-- **GenerationMaze.py** - Generation phase visualization
-- **SolveRenderer.py** - Solution path visualization
-- **MazeRenderer.py** - General maze rendering
-- **InputController.py** - Keyboard input handling
-- **StatusPanel.py** - Status information display
-
-### **input_output/**
-- **configParse.py** - Pydantic-based configuration parsing with validation
-- **output_file.py** - Maze output writing
-
-### **maze/**
-- **MazeManager.py** - Main application manager
-  - Handles CLI args validation
-  - Config parsing
-  - Display initialization
-  - Main event loop with curses
-- **maze.py** - Core maze data structure
-- **Flags.py** - Display control flags
-
----
-
-## ⚙️ Installation
-
-### Prerequisites
-- Python 3.10+
-- Unix/Linux terminal (curses-compatible)
-
-### Setup
+### Installation
 
 ```bash
-# Clone/navigate to project directory
-cd maze_project
-
-# Install dependencies
+cd name_of_folder
 make install
 ```
 
-Or manually:
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🔧 Configuration
-
-Edit `config.txt` to customize maze generation:
-
-```plaintext
-WIDTH=13                    # Maze width (10-350)
-HEIGHT=12                   # Maze height (10-120)
-ENTRY=0,0                   # Entry point (row,col)
-EXIT=3,5                    # Exit point (row,col)
-OUTPUT_FILE=maze.txt        # Output filename
-PERFECT=True                # Perfect maze (no loops) or imperfect
-ALGO=DFS                    # Algorithm: DFS or PRIM
-SEED=42                     # Optional: reproducible randomness
-```
-
-**Validation Rules:**
-- `WIDTH`: 10 < WIDTH < 350
-- `HEIGHT`: 10 < HEIGHT < 120
-- `ENTRY`/`EXIT`: Must be within maze boundaries and outside the central pattern
-- `ALGO`: Must be "DFS" or "PRIM"
-- `PERFECT`: Boolean (True/False)
-
----
-
-## 🚀 Usage
-
-### Run the Application
+### Execution
 
 ```bash
-# Using Makefile
+# Run with default configuration
 make run
 
-# Or directly
-python main.py config.txt
+# Run with custom config file
+poetry run python a_maze_ing.py <config_file>
 ```
 
-### Makefile Commands
+### Available Commands
 
-```bash
-make install        # Install dependencies
-make run           # Run application with config.txt
-make clean         # Clean cache files
-make lint          # Run flake8 and mypy checks
-make lint-strict   # Run strict type checking
-```
+| Command | Description |
+|---------|-------------|
+| `make install` | Install Poetry and dependencies |
+| `make run` | Run with config.txt |
+| `make build` | Build wheel package |
+| `make clean` | Remove cache files |
+| `make lint` | Run flake8 and mypy |
+| `make lint-strict` | Strict type checking |
 
-### Interactive Controls
+### Controls During Execution
 
-During execution:
-- **Q**: Quit application
-- **Window Resize**: Automatically handled
-- **CTRL+C**: Force quit
-
----
-
-## 🧮 Algorithms
-
-### Maze Generation
-
-#### **DFS (Depth-First Search)**
-- Recursive backtracking algorithm
-- Creates perfect mazes with long corridors
-- Optional randomness for imperfect mazes
-- Wall removal based on neighbor traversal
-
-#### **Prim's Algorithm**
-- Alternative generation method
-- Good for creating well-connected mazes
-- Requires tree structure maintenance
-
-### Maze Solving
-
-#### **BFS (Breadth-First Search)**
-- Finds shortest path from entry to exit
-- Uses queue-based exploration
-- Path reconstruction using parent tracking
-- Direction encoding: N (North), S (South), E (East), W (West)
+| Key | Action |
+|-----|--------|
+| Q | Quit application |
+| Ctrl+C | Force exit |
 
 ---
 
-## 🏗️ Architecture
+## Configuration File
 
-### Design Patterns
+### Format
 
-1. **Manager Pattern** - `MazeManager` coordinates workflow
-2. **Factory Pattern** - `Matrix.create_cell()` for cell creation
-3. **Validator Pattern** - Pydantic models for configuration validation
+The configuration uses `KEY=VALUE` syntax. One parameter per line. Lines starting with `#` are comments.
 
-### Data Flow
+### Complete Structure
 
 ```
-config.txt → ConfigParse → MazeManager → Matrix → Display
-                                  ↓
-                            Algorithm (DFS/PRIM)
-                                  ↓
-                         Maze Rendering & UI
+# Dimensions (required)
+WIDTH=<integer>           # 11 < value < 350
+HEIGHT=<integer>          # 11 < value < 120
+
+# Entry and exit points (required, must be on border)
+ENTRY=<row>,<col>
+EXIT=<row>,<col>
+
+# Output (required)
+OUTPUT_FILE=<filename>
+
+# Generation settings (required)
+PERFECT=<True|False>      # True = no loops, False = loops allowed
+
+# Optional settings
+ALGO=<DFS|PRIM>           # Default: DFS
+SEED=<integer>            # For reproducible generation
 ```
 
-### Cell Representation
-
-Cells use a 4-bit wall bitmask:
-- Bit 0: TOP wall
-- Bit 1: RIGHT wall
-- Bit 2: BOTTOM wall
-- Bit 3: LEFT wall
-
-Value 15 (binary 1111) = all walls present  
-Value 0 (binary 0000) = all walls removed
-
----
-
-## 📋 Requirements
+### Example Configuration
 
 ```
-flake8==7.3.0       # Code linting
-mypy==1.19.1        # Static type checking
-pydantic==2.12.5    # Data validation
+WIDTH=25
+HEIGHT=25
+ENTRY=0,0
+EXIT=24,24
+OUTPUT_FILE=maze.txt
+PERFECT=True
+ALGO=DFS
+SEED=42
 ```
 
+### Validation Rules
+
+| Rule | Description |
+|------|-------------|
+| Dimensions | WIDTH: 11-349, HEIGHT: 11-119 |
+| Border requirement | ENTRY and EXIT must be on maze edge |
+| Uniqueness | ENTRY and EXIT must differ |
+| Pattern check | ENTRY/EXIT cannot overlap central pattern |
+| Algorithm | Must be "DFS" or "PRIM" |
+
+### Output File Format
+
+The output contains:
+1. Hexadecimal grid (each char = wall config 0-F)
+2. Entry coordinates
+3. Exit coordinates
+4. Solution path (N/S/E/W directions)
+
 ---
 
-## 🔍 Development
+## Maze Generation Algorithm
 
-### Code Quality
+### Chosen Algorithm: DFS (Depth-First Search)
 
-Run linting and type checking:
+We chose DFS (recursive backtracking) as our primary algorithm.
 
-```bash
-make lint           # Standard checks
-make lint-strict    # Strict type checking with Pylance
+**How it works:**
+1. Start at a cell, mark it visited
+2. Randomly select an unvisited neighbor
+3. Remove the wall between current and chosen cell
+4. Move to the chosen cell, repeat
+5. When stuck, backtrack until finding unvisited cells
+
+### Why We Chose DFS
+
+| Reason | Explanation |
+|--------|-------------|
+| Long corridors | Creates visually interesting winding paths |
+| Simple implementation | Recursive approach is intuitive |
+| Perfect mazes | Naturally produces mazes with single solution |
+| Visual appeal | Step-by-step nature perfect for animation |
+| Educational | Demonstrates recursion and graph traversal |
+
+### Alternative: Prim's Algorithm
+
+We also implemented Prim's algorithm for variety.
+
+**How it works:**
+1. Start with walls everywhere
+2. Pick a cell, add its neighbors to frontier
+3. Randomly pick a frontier cell, connect to maze
+4. Add new neighbors to frontier, repeat
+
+**Why included:** Produces different maze characteristics (more branching, shorter corridors).
+
+### Solving Algorithm: BFS
+
+BFS (Breadth-First Search) finds the shortest path.
+
+**Why BFS:** Guarantees optimal path in unweighted graphs, always finds solution if exists.
+
+---
+
+## Reusable Components
+
+### What Is Reusable
+
+| Module | Component | Reuse Case |
+|--------|-----------|------------|
+| `core/Cell.py` | Cell class with wall bitmask | Any grid-based game |
+| `core/matrix.py` | 2D grid management | Any matrix application |
+| `core/enums.py` | Wall and Flags IntFlag enums | Bitwise state management |
+| `algorithms/dfs.py` | DFS traversal | Graph problems |
+| `algorithms/bfs.py` | BFS pathfinding | Shortest path problems |
+| `algorithms/PrimAlgo.py` | Prim's algorithm | Spanning tree, procedural generation |
+| `input_output/configParse.py` | Pydantic config parser | Any KEY=VALUE config |
+| `input_output/output_file.py` | Hexadecimal serialization | Custom file formats |
+
+### How to Reuse
+
+```python
+# Install package
+pip install mazegen-1.0.0-py3-none-any.whl
+
+# Import components
+from mazegen.core import Cell, Matrix, Wall
+from mazegen.algorithms import Dfs, Bfs, PrimAlgo
+
+# Create a cell
+cell = Cell(0, 0)
+cell.remove_wall(Wall.TOP)
+print(cell.has_wall(Wall.RIGHT))  # True
+
+# Use in your project
+# - Extend classes for custom behavior
+# - Use algorithms with your own grid structures
 ```
 
-### File Organization
+### Wall Bitmask System
 
-- **Type hints** used throughout for static analysis
-- **Docstrings** for public methods
-- **Modular design** for easy extension
-- **Separation of concerns** - algorithms, display, I/O, core logic
+Each cell uses a 4-bit integer for walls:
+- Bit 0 (1): LEFT
+- Bit 1 (2): BOTTOM
+- Bit 2 (4): RIGHT
+- Bit 3 (8): TOP
 
-### Adding New Algorithms
-
-1. Create new file in `algorithms/` directory
-2. Implement generation or solving interface
-3. Integrate with `MazeManager`
-4. Add to configuration validation
+Value 15 = all walls, Value 0 = no walls.
 
 ---
 
-## 🎨 Display Features
+## Team and Project Management
 
-- **Color-coded walls** (Green, Blue, Yellow, Red, Cyan, Magenta, White)
-- **Real-time visualization** during maze generation
-- **Solution highlighting** for found paths
-- **Status panel** showing current operation
-- **Resizable windows** adapting to terminal size
-- **Central pattern** decoration in generated mazes
+### Team Members
+
+| Name | Login | Role |
+|------|-------|------|
+| Mehdi Aouinati | maouinat | Core architecture & algorithms |
+| Noamane Elhansali | nelhansa | Display system & visualization |
+
+### Roles and Contributions
+
+**Mehdi Aouinati (maouinat)**
+
+| Task | Details |
+|------|---------|
+| Project structure | Set up initial architecture and file organization |
+| Cell class | Implemented cell with wall bitmask management |
+| Matrix class | Created 2D grid management system |
+| Config parsing | Built Pydantic-based configuration validation |
+| DFS algorithm | Developed recursive backtracking generation |
+| BFS algorithm | Implemented shortest-path solver |
+| Output file | Created hexadecimal maze export |
+
+**Noamane Elhansali (nelhansa)**
+
+| Task | Details |
+|------|---------|
+| Display system | Built complete curses-based visualization |
+| Animation | Created real-time generation/solving animation |
+| Color rendering | Implemented colored wall display |
+| Prim's algorithm | Developed alternative generation method |
+| MazeManager | Created main application controller |
+| Layout design | Responsive window management |
+
+**Shared Work**
+
+| Task | Details |
+|------|---------|
+| Environment | Poetry setup, dependencies |
+| Makefile | Build and run commands |
+| Error handling | Input validation, edge cases |
+| Integration | Connecting all components |
+| Code adaptation | Adjusting interfaces between modules |
+| Testing | Manual testing and debugging |
+
+### Project Planning
+
+**Initial Plan**
+
+| Week | Tasks |
+|------|-------|
+| 1 | Project setup, Cell, Matrix |
+| 2 | Config parsing, DFS algorithm |
+| 3 | BFS solver, basic display |
+| 4 | Polish, testing, documentation |
+
+**How It Evolved**
+
+| Change | Reason |
+|--------|--------|
+| Display extended | Curses complexity underestimated |
+| Added Prim's | Wanted algorithm variety |
+| Central pattern added | Visual enhancement |
+| Seed support | Reproducibility feature |
+| More integration time | Connecting display with algorithms |
+
+### What Worked Well
+
+| Aspect | Why |
+|--------|-----|
+| Clear ownership | Each person had defined modules |
+| Modular design | Changes didn't break other parts |
+| Early structure | Initial architecture remained stable |
+| Regular sync | Prevented major conflicts |
+
+### What Could Be Improved
+
+| Aspect | How |
+|--------|-----|
+| extra colors | add different color to pattern |   
+| Documentation | Document during development |
+
+### Tools Used
+
+| Tool | Purpose |
+|------|---------|
+| Git/GitHub | Version control |
+| VS Code | Development environment |
+| Poetry | Dependency management |
+| Flake8 | Code linting |
+| Mypy | Type checking |
+| Pydantic | Data validation |
+| curses | Terminal UI |
 
 ---
 
-## 🐛 Error Handling
+## Advanced Features
 
-The application includes robust error handling:
-- Configuration validation with clear error messages
-- Entry/Exit boundary checks
-- Pattern collision detection
-- Terminal screen validation
-- Graceful keyboard interrupt handling
+### Multiple Generation Algorithms
 
----
+- **DFS**: Default, creates long winding corridors
+- **Prim's**: Alternative, creates more branching paths
 
-## 📝 Notes
+Select via config: `ALGO=DFS` or `ALGO=PRIM`
 
-- **Curses Compatibility**: Project requires Unix/Linux environments
-- **Terminal Size**: Minimum terminal size recommended for proper display
-- **Performance**: Maze generation speed depends on algorithm and dimensions
-- **Random Seed**: Optional seed parameter for deterministic maze generation
+### Display Features
 
----
+| Feature | Description |
+|---------|-------------|
+| Real-time animation | Watch generation step by step |
+| Colored walls | Different colors for visual appeal |
+| Solution path | Animated shortest path display |
+| Status panel | Shows current operation |
+| Responsive | Adapts to terminal size |
 
-## 📚 Future Enhancements
+### Seed Support
 
-- Additional maze algorithms (Eller's, Wilson's)
-- A* pathfinding solver
-- Maze persistence and loading
-- Configurable color schemes
-- Web-based visualization
+Set `SEED=<number>` for reproducible maze generation. Same seed = same maze.
 
----
+### Central Pattern
 
-## 📄 License
-
-42 School Project
+Decorative pattern in maze center. Entry/exit cannot overlap with it.
 
 ---
 
-**Developed for 42 School Curriculum**
+## Resources
+
+### Documentation
+
+- [Maze Generation Algorithms - Wikipedia](https://en.wikipedia.org/wiki/Maze_generation_algorithm)
+- [Pydantic Documentation](https://docs.pydantic.dev/)
+- [Python curses Documentation](https://docs.python.org/3/library/curses.html)
+- [Depth-First Search - Wikipedia](https://en.wikipedia.org/wiki/Depth-first_search)
+- [Prim's Algorithm - Wikipedia](https://en.wikipedia.org/wiki/Prim%27s_algorithm)
+- [Breadth-First Search - Wikipedia](https://en.wikipedia.org/wiki/Breadth-first_search)
+
+### Tutorials
+
+- [Jamis Buck - Maze Generation with Recursive Backtracking](https://weblog.jamisbuck.org/2010/12/27/maze-generation-recursive-backtracking)
+- [Think Labyrinth - Maze Algorithm Comparison](http://www.astrolog.org/labyrnth/algrithm.htm)
+
+### AI Usage
+
+AI tools (GitHub, Claude) were used for:
+
+- **Explain cocepts** : explain some concepts and help understanding with some exercieses 
+- **Code suggestions**: Minor improvements and best practices
+
+**Important:** All algorithms, architecture, and core logic were designed and implemented by team members.
+
+---
+
+## Project Structure
+
+```
+folder_name/
+├── a_maze_ing.py              # Entry point
+├── config.txt                 # Default config
+├── maze.txt                   # Output file
+├── Makefile                   # Build commands
+├── pyproject.toml             # Poetry config
+├── mazegen/
+│   ├── __init__.py
+│   ├── algorithms/
+│   │   ├── bfs.py             # BFS solver
+│   │   ├── dfs.py             # DFS generator
+│   │   └── PrimAlgo.py        # Prim's generator
+│   ├── core/
+│   │   ├── Cell.py            # Cell class
+│   │   ├── enums.py           # Wall/Flags enums
+│   │   └── matrix.py          # Grid management
+│   ├── display/
+│   │   ├── GenerationMaze.py
+│   │   ├── InputController.py
+│   │   ├── MazeRenderer.py
+│   │   ├── render_maze.py
+│   │   ├── SolveRenderer.py
+│   │   └── StatusPanel.py
+│   ├── input_output/
+│   │   ├── configParse.py     # Config parser
+│   │   └── output_file.py     # File output
+│   └── maze/
+│       ├── Flags.py
+│       ├── maze.py
+│       └── MazeManager.py
+└── README.md
+```
