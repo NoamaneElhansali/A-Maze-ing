@@ -1,3 +1,16 @@
+"""Mazegen package for maze generation and solving.
+
+This package provides a complete maze generation and solving system
+with real-time visualization using curses.
+
+Modules:
+    algorithms: Maze generation (DFS, Prim's) and solving (BFS) algorithms.
+    core: Core data structures (Cell, Matrix, Wall flags).
+    display: Terminal-based visualization using curses.
+    input_output: Configuration parsing and file output.
+    maze: Main maze management classes.
+"""
+
 __version__ = "1.0.0"
 from .maze import (
     Maze,

@@ -1,8 +1,8 @@
 POETRY = poetry
 PYTHON = python
 
-run: install
-	${POETRY} run ${PYTHON} a_maze_ing.py config.txt
+run:
+	${POETRY} run ${PYTHON} a_maze_ing.py config.txt || true
 
 install:
 	pip install poetry
