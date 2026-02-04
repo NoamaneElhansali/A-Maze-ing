@@ -1,6 +1,5 @@
 __version__ = "1.0.0"
 from .maze import (
-    Flags,
     Maze,
     MazeManager
 )
@@ -10,6 +9,7 @@ from .algorithms import (
     PrimAlgo
 )
 from .core import (
+    Flags,
     Cell,
     Wall,
     Matrix

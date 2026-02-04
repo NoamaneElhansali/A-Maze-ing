@@ -4,7 +4,7 @@ import curses
 import sys
 from pydantic import ValidationError
 from mazegen.display import Display
-from .Flags import Flags
+from mazegen.core import Flags
 from typing import Any
 
 
