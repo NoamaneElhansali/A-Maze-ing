@@ -62,7 +62,7 @@ The application features an interactive terminal-based GUI using `curses` librar
 
 ```
 maze_project/
-├── A_Maze_Ing/                    # Main package
+├── mazegen/                       # Main package
 │   ├── __init__.py
 │   ├── algorithms/                # Maze generation & solving algorithms
 │   │   ├── __init__.py
@@ -84,22 +84,20 @@ maze_project/
 │   │   └── StatusPanel.py         # Status/info panel display
 │   ├── input_output/              # Configuration & file I/O
 │   │   ├── __init__.py
-│   │   ├── config.txt             # Configuration file
 │   │   ├── configParse.py         # Configuration parser with validation
 │   │   └── output_file.py         # Output file handler
-│   ├── maze/                       # Maze management
-│   │   ├── __init__.py
-│   │   ├── Flags.py               # Display flag constants
-│   │   ├── maze.py                # Main maze class
-│   │   └── MazeManager.py         # Maze lifecycle manager
-│   └── others/                     # Miscellaneous utilities
-│       └── __inti__.py
+│   └── maze/                      # Maze management
+│       ├── __init__.py
+│       ├── Flags.py               # Display flag constants
+│       ├── maze.py                # Main maze class
+│       └── MazeManager.py         # Maze lifecycle manager
+│
 ├── main.py                         # Application entry point
 ├── config.txt                      # Default configuration
 ├── requirements.txt                # Python dependencies
 ├── Makefile                        # Build and development tasks
 ├── maze.txt                        # Generated maze output
-└── README.md                       # This file
+└── README.md                       # Project description
 ```
 
 ---
