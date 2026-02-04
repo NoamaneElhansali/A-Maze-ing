@@ -49,7 +49,8 @@ class CheckConfig(BaseModel):
         Raises:
             ValueError: If entry/exit positions are invalid.
         """
-        if not ((0 == x or x == self.HEIGHT - 1
+        if not ((x >= 0 and y >= 0 and i >= 0 and j >= 0)
+                and (0 == x or x == self.HEIGHT - 1
                 or 0 == y or y == self.WIDTH - 1)
                 and (0 == i or i == self.HEIGHT - 1
                 or 0 == j or j == self.WIDTH - 1)
@@ -140,16 +141,18 @@ class ConfigParse:
                     raise ValueError("Error: miss key or value")
 
                 key, value = line_split
-                if key not in self.KEYS:
+                if key.upper() not in self.KEYS:
                     raise ValueError("Error : wrong key value")
 
-                if key in self.data:
+                if key.upper() in self.data:
                     raise ValueError("Error: double same key")
                 else:
-                    if key in ["ENTRY", "EXIT"]:
+                    if key.upper() in ["ENTRY", "EXIT"]:
                         values = value.split(",")
+                        key = key.upper()
                         self.data[key] = (values[0].strip(), values[1].strip())
                     else:
+                        key = key.upper()
                         self.data[key] = value
 
             if not self.validation(self.data):
