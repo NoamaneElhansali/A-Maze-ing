@@ -1,10 +1,11 @@
 from .Cell import Cell
-from .enums import Wall
+from .enums import Wall, Flags
 from .matrix import Matrix
 
 
 __all__ = [
     "Cell",
     "Wall",
-    "Matrix"
+    "Matrix",
+    "Flags"
 ]

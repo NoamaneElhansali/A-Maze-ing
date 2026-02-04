@@ -1,6 +1,6 @@
 import sys
 import curses
-from mazegen.maze import Flags
+from mazegen.core import Flags
 from typing import Any, Callable
 
 

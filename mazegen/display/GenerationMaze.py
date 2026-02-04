@@ -1,5 +1,5 @@
 from mazegen.maze import Maze
-from mazegen.maze import Flags
+from mazegen.core import Flags
 from typing import Any
 
 
