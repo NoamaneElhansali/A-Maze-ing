@@ -1,11 +1,33 @@
 import time
 import curses
-from A_Maze_Ing.core.enums import Wall
+from mazegen.core import Wall
 from typing import Any
 
 
 class MazeRenderer:
+    """
+    Handles rendering of the maze and its solution on a curses screen.
+
+    This class is responsible for drawing the maze grid, visualizing the
+      solution path,
+    displaying predefined patterns, and cycling through color schemes.
+
+    Attributes:
+        screen (Any): The Display object containing windows and configuration
+          data.
+        path (list[tuple[int, int]]): Current solution path being visualized.
+        pattern (list[list[int]]): Predefined maze pattern for demonstration.
+        colors (list[int]): List of curses color pairs for rendering.
+        index_color (int): Current color index in the colors list.
+    """
     def __init__(self, screen: Any) -> None:
+        """
+        Initialize the MazeRenderer with a screen/display object.
+
+        Args:
+            screen (Any): Display object that holds windows, grid, and
+              configuration.
+        """
         self.screen = screen
         self.path: list[tuple[int, int]] = []
         self.pattern = [
@@ -34,6 +56,15 @@ class MazeRenderer:
         self.index_color = 0
 
     def draw_solve(self, path: list[tuple[int, int]], flags: int = 0) -> None:
+        """
+        Draw the solution path on the maze window.
+
+        Args:
+            path (list[tuple[int, int]]): List of cell coordinates
+              representing the path.
+            flags (int, optional): Flag controlling if drawing should occur.
+              Defaults to 0.
+        """
         if path:
             self.path = path
 
@@ -74,6 +105,9 @@ class MazeRenderer:
             time.sleep(0.08)
 
     def reset_solve(self) -> None:
+        """
+        Erase the current solution path from the maze window.
+        """
         h, w = self.screen.maze_win.getmaxyx()
         top_y = (h - (2 * self.screen.data.HEIGHT)) // 2
         top_x = (w - (4 * self.screen.data.WIDTH)) // 2
@@ -108,6 +142,9 @@ class MazeRenderer:
             time.sleep(0.008)
 
     def show_pattern(self) -> None:
+        """
+        Display the predefined maze pattern on the main screen.
+        """
         h_maze, w_maze = self.screen.stdscr.getmaxyx()
         top_x = (h_maze - 5) // 2
         top_y = (w_maze - 48) // 2
@@ -121,11 +158,20 @@ class MazeRenderer:
                                               curses.color_pair(1))
 
     def next_color(self) -> None:
+        """
+        Switch to the next color in the color palette and redraw the maze.
+        """
         self.index_color = (self.index_color + 1) % len(self.colors)
         self.reset_solve()
         self.draw_grid(self.screen.grid)
 
     def draw_grid(self, grid: list[list[Any]]) -> None:
+        """
+        Draw the current maze grid on the maze window.
+
+        Args:
+            grid (list[list[Any]]): 2D list representing the maze cells.
+        """
         h, w = self.screen.maze_win.getmaxyx()
         top_y = (h - (2 * self.screen.data.HEIGHT)) // 2
         top_x = (w - (4 * self.screen.data.WIDTH)) // 2
@@ -218,5 +264,4 @@ class MazeRenderer:
                         )
                 j += 3
             i += 2
-        i = 0
         self.screen.maze_win.refresh()

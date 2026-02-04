@@ -1,4 +1,4 @@
-from A_Maze_Ing.maze.MazeManager import MazeManager
+from mazegen import MazeManager
 
 
 if __name__ == "__main__":

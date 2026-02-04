@@ -1,9 +1,10 @@
 [project]
-name = "maze_project"
-version = "0.1.0"
+name = "mazegen"
+version = "1.0.0"
 description = ""
 authors = [
-    {name = "mehdi"}
+    {name = "Mehdi Aouinati", email = "maouinat@student.1337.ma"},
+    {name = "Noamane Elhansali", email = "nelhansa@student.1337.ma"},
 ]
 readme = "README.md"
 requires-python = ">=3.13"
@@ -13,8 +14,9 @@ dependencies = [
     "mypy (>=1.19.1,<2.0.0)"
 ]
 
-[tool.poetry]
-package-mode = false
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mazegen*"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

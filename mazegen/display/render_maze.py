@@ -4,14 +4,48 @@ from .SolveRenderer import SolveRenderer
 from .StatusPanel import StatusPanel
 from .GenerationMaze import GenerationMaze
 import sys
-from A_Maze_Ing.input_output.configParse import CheckConfig
+from mazegen.input_output import CheckConfig
 from typing import Any
-from A_Maze_Ing.core.matrix import Matrix
+from mazegen.core import Matrix
 import os
 
 
 class Display:
+    """
+    Handles all aspects of displaying and managing the maze interface.
+
+    This class coordinates the creation of different windows in the terminal,
+    handles input via InputController, renders the maze and solution, and
+    manages status and control panels.
+
+    Attributes:
+        matrix (Matrix): Maze matrix handler for generating and resetting the
+          maze grid.
+        grid (list[list[Any]]): Current representation of the maze grid.
+        stdscr (Any): Main curses screen object.
+        maze_win (Any): Window for displaying the maze.
+        outout_maze_win (Any): Window for displaying maze output.
+        status_win (Any): Window for status panel.
+        control_win (Any): Window for control panel.
+        data (CheckConfig): Configuration data.
+        inputController (InputController): Handles user input.
+        mazeRenderer (MazeRenderer): Handles maze rendering.
+        solveRenderer (SolveRenderer): Handles solution rendering.
+        statusPanel (StatusPanel): Handles status updates.
+        generationMaze (GenerationMaze): Handles maze generation process.
+    """
     def __init__(self, matrix: Matrix, data: CheckConfig, stdscr: Any) -> None:
+        """
+        Initialize the Display object with maze matrix, configuration, and
+          screen.
+
+        Args:
+            matrix (Matrix): Maze matrix object to generate and manage the
+              maze.
+            data (CheckConfig): Configuration object with display and file
+              settings.
+            stdscr (Any): Main curses screen object.
+        """
         self.matrix = matrix
         self.grid: list[list[Any]] = []
         self.stdscr = stdscr
@@ -27,13 +61,35 @@ class Display:
         self.generationMaze = GenerationMaze(self)
 
     def create_win(self, height: int, width: int, x: int, y: int) -> Any:
+        """
+        Create a new subwindow at a specified position and size.
+
+        Args:
+            height (int): Height of the window.
+            width (int): Width of the window.
+            x (int): Starting row position of the window.
+            y (int): Starting column position of the window.
+
+        Returns:
+            Any: Newly created window object.
+        """
         return self.stdscr.subwin(height, width, x, y)
 
     def generate_new_grid(self) -> None:
+        """
+        Reset the maze matrix and generate a new grid.
+        """
         self.matrix.reset_matrix()
         self.grid = self.matrix.generate_grid()
 
     def create_screen(self) -> None:
+        """
+        Create and position all windows in the display.
+
+        Initializes windows for maze display, output display, control panel,
+        and status panel based on the terminal size. Exits if window creation
+          fails.
+        """
         try:
             h, w = self.stdscr.getmaxyx()
 
@@ -60,6 +116,12 @@ class Display:
             sys.exit(f"Error: {e}")
 
     def show_output(self, file: str) -> None:
+        """
+        Display the contents of a maze output file in the output window.
+
+        Args:
+            file (str): Path to the output file.
+        """
         self.outout_maze_win.clear()
         self.outout_maze_win.box()
         _, w = self.outout_maze_win.getmaxyx()
@@ -77,5 +139,8 @@ class Display:
                     i += 1
 
     def screen_output_maze(self) -> None:
+        """
+        Draw the output maze window and populate it with the output file.
+        """
         self.outout_maze_win.box()
         self.show_output(self.data.OUTPUT_FILE)
