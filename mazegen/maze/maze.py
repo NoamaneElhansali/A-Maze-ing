@@ -1,8 +1,8 @@
-from A_Maze_Ing.algorithms.dfs import Dfs
-from A_Maze_Ing.algorithms.bfs import Bfs
+from mazegen.algorithms import Dfs
+from mazegen.algorithms import Bfs
 import random
-from A_Maze_Ing.algorithms.PrimAlgo import PrimAlgo
-from A_Maze_Ing.input_output.configParse import CheckConfig
+from mazegen.algorithms import PrimAlgo
+from mazegen.input_output import CheckConfig
 from typing import Callable
 from typing import Any
 

@@ -9,7 +9,7 @@ install:
 	${POETRY} install
 
 clean:
-	rm -rf */__pycache__ */*/__pycache__ .mypy_cache
+	rm -rf */__pycache__ */*/__pycache__ .mypy_cache __pycache__
 
 lint:
 	${POETRY} run flake8 .
@@ -23,3 +23,6 @@ lint:
 lint-strict:
 	${POETRY} run flake8 .
 	${POETRY} run mypy . --strict
+
+build:
+	${POETRY} build

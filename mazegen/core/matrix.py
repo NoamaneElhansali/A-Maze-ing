@@ -1,6 +1,6 @@
-from A_Maze_Ing.core.Cell import Cell
+from .Cell import Cell
 from typing import Any
-from A_Maze_Ing.input_output.configParse import CheckConfig
+from mazegen.input_output import CheckConfig
 import sys
 
 

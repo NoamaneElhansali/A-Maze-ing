@@ -1,4 +1,4 @@
-from A_Maze_Ing.core.enums import Wall
+from .enums import Wall
 
 
 class Cell:

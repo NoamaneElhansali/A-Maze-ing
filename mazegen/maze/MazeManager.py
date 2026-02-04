@@ -1,9 +1,9 @@
-from A_Maze_Ing.core.matrix import Matrix
-from A_Maze_Ing.input_output.configParse import ConfigParse
+from mazegen.core import Matrix
+from mazegen.input_output import ConfigParse
 import curses
 import sys
 from pydantic import ValidationError
-from A_Maze_Ing.display.render_maze import Display
+from mazegen.display import Display
 from .Flags import Flags
 from typing import Any
 
@@ -38,7 +38,6 @@ class MazeManager:
             curses.noecho()
             curses.start_color()
             curses.use_default_colors()
-            stdscr.keypad(True)
             curses.init_pair(1, curses.COLOR_GREEN, -1)
             curses.init_pair(2, curses.COLOR_BLUE, -1)
             curses.init_pair(3, curses.COLOR_YELLOW, -1)
